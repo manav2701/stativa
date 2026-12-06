@@ -99,7 +99,7 @@ function boot() {
     const foot = el('div', 'sv-panel__foot');
     if (step === 'start') {
       foot.append(el('p', 'sv-panel__h', s.h), el('p', 'sv-panel__p', s.p));
-      const go1 = el('a', 'sv-panel__cta sv-panel__cta--go', 'Book a cut'); go1.href = '#pricing';
+      const go1 = el('a', 'sv-panel__cta sv-panel__cta--go', 'Get in touch'); go1.href = '#pricing';
       go1.append(Object.assign(el('i'), { textContent: '→' })); go1.addEventListener('click', (e) => { e.stopPropagation(); setState('mini'); });
       const rev = btn('sv-panel__cta', 'Leave us a review', () => go('reviews'), 'Leave us a review');
       rev.append(Object.assign(el('i'), { textContent: '★' }));
