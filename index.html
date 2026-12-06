@@ -18,7 +18,7 @@
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -44,9 +44,6 @@
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
 <style>
 /* page CSS: only what sits inside a visual, plus one --p-h per card group */
 
@@ -56,9 +53,9 @@
 .sv-logo__i > i { position: absolute; left: .125em; top: .26em; width: .155em; height: .155em;
   margin-left: -.0775em; border-radius: 50%; background: #15803d; }
 
-/* 1a. the hero: the phone, with the live panel's picture on it */
-.hero__window { --sv-pw: 244px; --sv-ph: 374px; }
-.hero__window > .sv-phone, .hero__window > .sv-panel--hero { position: absolute; z-index: 3; left: calc(50% - var(--sv-pw) / 2); }
+/* 1a. the phone in the "silent website" section, showing the review step */
+.sv-stage { --sv-pw: 262px; --sv-ph: 500px; position: relative; width: 100%; height: calc(var(--sv-ph) + 20px); }
+.sv-stage > .sv-phone, .sv-stage > .sv-panel--hero { position: absolute; z-index: 3; left: calc(50% - var(--sv-pw) / 2); }
 .sv-phone { width: var(--sv-pw); height: var(--sv-ph); top: 10px; border-radius: 34px; background: #0b0d0c;
   box-shadow: 0 24px 50px rgb(11 13 12 / .30), inset 0 0 0 1px rgb(255 255 255 / .14); }
 .sv-phone__bar { position: absolute; left: 0; right: 0; top: 10px; height: 20px; display: flex; align-items: center;
@@ -105,12 +102,10 @@
 .sv-panel__bar > i { display: block; width: 34%; height: 100%; background: var(--p-accent); }
 
 @media (max-width: 1023px) {
-  .hero__window { --sv-pw: 206px; --sv-ph: 330px; }
   .sv-panel__h { font-size: 13px; } .sv-panel__p { font-size: 11px; }
   .sv-panel__cta { height: 33px; font-size: 12px; }
 }
 @media (max-width: 639px) {
-  .hero__window { --sv-pw: 216px; --sv-ph: 346px; height: 440px !important; min-height: 440px !important; aspect-ratio: auto !important; }
 }
 
 /* 1b. the live panel: Stativa's own widget running on its own page.
@@ -224,14 +219,6 @@
 .sv-runs__marks img { width: 30px; height: 30px; display: block; transition: transform var(--dur-2) var(--ease); }
 .sv-runs__marks img:hover { transform: translateY(-2px); }
 
-/* 2. the trust statement's own size: its sentence is long, so the type is set for it per breakpoint */
-#trust .mo-la__type { font-size: clamp(40px, 5.6vw, 84px); line-height: 1.02; max-width: 16ch; }
-#trust .mo-la__sub { max-width: 40ch; }
-/* the line under the hero text: real videos, no AI slop */
-.hero__real { margin: 14px 0 0; font: 700 clamp(22px, 2.8vw, 30px)/1.15 var(--font-display); letter-spacing: -.02em; color: #0b0d0c; }
-.hero__real { display: inline; background: linear-gradient(transparent 56%, #bbf7d0 56%); padding: 0 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.hero__c .hero__real { display: block; width: fit-content; margin-inline: auto; background: linear-gradient(transparent 56%, #bbf7d0 56%) no-repeat 0 0 / 100% 100%; }
-
 /* sound and pause buttons show the state they will switch to */
 .sv-panel__ctl::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 2px; margin: -1px 0 0 -10px; background: #ffffff;
   border-radius: 2px; box-shadow: 0 0 0 1.5px rgb(9 11 10 / .6); transform: rotate(-45deg) scaleX(0); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
@@ -263,6 +250,116 @@
 .sv-trade svg { width: 28px; height: 28px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 640px) and (max-width: 1023px) { #trust .mo-la__type { font-size: clamp(60px, 9vw, 84px); max-width: 15ch; } #trust .mo-la__sub { font-size: 20px; } .sv-trade li { font-size: 18px; } }
 @media (max-width: 639px) { #trust .mo-la__type { font-size: clamp(34px, 10.4vw, 48px); } .sv-trade ul { gap: var(--s-4) var(--s-5); } }
+
+/* ===== the page: header, hero, why, silent website, pricing ===== */
+:root { --serif: "Source Serif 4", Georgia, "Times New Roman", serif; }
+.sv-top { background: #ffffff; }
+.sv-top__bar { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sv-top__logo { font: 700 36px/1 var(--font-display); letter-spacing: -.035em; color: #0b0d0c; text-decoration: none; }
+.sv-top__links { display: flex; gap: 22px; }
+.sv-top__links a { font: 500 17px/1 var(--font-text); color: #0b0d0c; text-decoration: none; padding: 10px 0; }
+.sv-top__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.sv-flow { background: #ffffff; }
+.sv-wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+.sv-kick { margin: 0 0 12px; font: 600 14px/1 var(--font-text); letter-spacing: .02em; color: #15803d; }
+.sv-h1 { margin: 0; font: 700 clamp(30px, 8.2vw, 56px)/1.08 var(--serif); letter-spacing: -.015em; color: #0b0d0c; }
+.sv-h1 em { font-style: normal; color: #15803d; }
+.sv-hero { padding: 14px 0 34px; text-align: center; }
+.sv-hero .sv-wrap { max-width: 860px; }
+.sv-hero__p { margin: 16px auto 0; max-width: 34em; font: 400 clamp(16px, 4.2vw, 19px)/1.5 var(--font-text); color: #4d4f4e; }
+.sv-real { display: inline-block; margin: 14px 0 0; padding: 0 4px; font: 700 clamp(19px, 5vw, 24px)/1.2 var(--font-display); letter-spacing: -.01em; color: #0b0d0c;
+  background: linear-gradient(transparent 56%, #bbf7d0 56%); }
+.sv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 30px; border-radius: 99px; background: #15803d; color: #ffffff;
+  font: 600 18px/1 var(--font-text); text-decoration: none; transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s; }
+.sv-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgb(21 128 61 / .35); }
+.sv-btn:active { transform: scale(.97); box-shadow: none; }
+.sv-btn svg { width: 18px; height: 18px; transition: transform .22s cubic-bezier(.2,.8,.2,1); }
+.sv-btn:hover svg { transform: translateX(3px); }
+.sv-hero .sv-btn { margin-top: 22px; }
+.sv-note { margin: 12px 0 0; font: 400 14px/1.3 var(--font-text); color: #4d4f4e; }
+
+.sv-cards { display: flex; align-items: flex-end; justify-content: center; gap: 10px; margin: 28px auto 0; max-width: 620px; }
+.sv-card { position: relative; flex: none; border-radius: 18px; overflow: hidden; background: #ffffff; box-shadow: 0 14px 34px rgb(11 13 12 / .16); }
+.sv-card--rev { width: 31%; padding: 12px; transform: rotate(-4deg) translateY(-6px); text-align: left; border: 1px solid #e6e8e7; }
+.sv-card--rev img { width: 26px; height: 26px; display: block; }
+.sv-card--rev b { display: block; margin-top: 6px; color: #fbbc04; font-size: 13px; letter-spacing: 1px; }
+.sv-card--rev p { margin: 6px 0 0; font: 600 clamp(11px, 3vw, 15px)/1.25 var(--font-text); color: #0b0d0c; }
+.sv-card--rev small { display: block; margin-top: 6px; font: 500 10px/1 var(--font-text); color: #6b6e6c; }
+.sv-card--rev i { display: block; height: 6px; margin-top: 8px; border-radius: 3px; background: #e3e6e4; }
+.sv-card--rev i + i { width: 70%; }
+.sv-card--vid { padding: 0; border: 0; cursor: pointer; aspect-ratio: 9 / 16; background: #15171a; }
+.sv-card--vid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sv-card--main { width: 37%; border: 4px solid #ffffff; border-radius: 22px; z-index: 2; }
+.sv-card--side { width: 29%; transform: rotate(4deg) translateY(-6px); border: 3px solid #ffffff; }
+.sv-play { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgb(255 255 255 / .22); border: 2px solid #ffffff; backdrop-filter: blur(3px); transition: transform .22s cubic-bezier(.2,.8,.2,1); }
+.sv-play::after { content: ""; position: absolute; left: 17px; top: 12px; border: 9px solid transparent; border-left: 14px solid #ffffff; border-right: 0; }
+.sv-card--vid:hover .sv-play { transform: scale(1.08); }
+.sv-card--side .sv-play { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+.sv-card--side .sv-play::after { left: 12px; top: 8px; border-width: 7px; border-left-width: 11px; }
+
+.sv-why { padding: 34px 0 30px; text-align: center; background: #ffffff; }
+.sv-h2 { margin: 0; font: 700 clamp(25px, 6.6vw, 40px)/1.12 var(--serif); letter-spacing: -.01em; color: #0b0d0c; }
+.sv-bar { display: block; width: 64px; height: 4px; margin: 16px auto 0; border-radius: 3px; background: #15803d; }
+.sv-why p { margin: 18px auto 0; max-width: 36em; font: 400 clamp(16px, 4.2vw, 19px)/1.6 var(--font-text); color: #2b2d2c; }
+
+.sv-trust { padding: 30px 0 40px; text-align: center; background: #f2f4f3; }
+.sv-trust .sv-h2 { font-size: clamp(22px, 5.6vw, 32px); max-width: 20em; margin-inline: auto; }
+.sv-trust__sub { margin: 12px auto 0; max-width: 28em; font: 400 clamp(16px, 4.2vw, 18px)/1.5 var(--font-text); color: #4d4f4e; }
+.sv-trust__sub b { font: 700 1.1em var(--font-display); letter-spacing: -.02em; color: #0b0d0c; }
+.sv-trust .sv-stage { margin-top: 24px; }
+.sv-mini { display: inline-flex; align-items: center; gap: 12px; margin: 22px auto 0; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: 600 16px/1.25 var(--font-text); color: #0b0d0c; }
+.sv-mini span { position: relative; width: 74px; height: 74px; border-radius: 14px; overflow: hidden; border: 3px solid #4ade80; display: block; flex: none; }
+.sv-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sv-mini .sv-play { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+.sv-mini .sv-play::after { left: 10px; top: 6px; border-width: 6px; border-left-width: 9px; }
+
+/* the static phone shows the review step, like the live one */
+.sv-panel--hero.is-reviews::after { height: 100%; background: rgb(9 11 10 / .8); }
+.sv-panel--hero.is-reviews .sv-panel__vid { filter: brightness(.5) blur(2px); }
+.sv-panel--hero .sv-ask { margin: 0 0 4px; font: 500 13px/1.3 var(--font-text); color: #ffffff; }
+.sv-panel--hero .sv-ask > span { display: block; margin-top: 2px; font-weight: 400; color: rgb(255 255 255 / .85); }
+.sv-panel--hero .sv-rev { height: 38px; font-size: 13px; }
+.sv-panel--hero .sv-trade--panel { margin-top: 4px; }
+.sv-panel--hero .sv-trade--panel > p { font-size: 10px; color: rgb(255 255 255 / .9); }
+.sv-panel--hero .sv-trade--panel ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px 2px; }
+.sv-panel--hero .sv-trade--panel li { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; font: 500 9px/1.15 var(--font-text); color: #ffffff; white-space: normal; }
+.sv-panel--hero .sv-trade--panel svg { width: 18px; height: 18px; stroke: #ffffff; flex: none; }
+
+.sv-price { padding: 36px 0 44px; background: #ffffff; }
+.sv-price__card { max-width: 520px; margin: 0 auto; padding: 8px 20px 0; text-align: center; }
+.sv-pill { display: inline-block; padding: 11px 26px; border-radius: 99px; background: #d9f6df; color: #15803d; font: 600 19px/1 var(--font-text); }
+.sv-price__bill { margin: 18px 0 0; font: 500 clamp(19px, 5vw, 22px)/1.2 var(--serif); color: #0b0d0c; }
+.sv-price__was { margin: 2px 0 0; font: 600 clamp(20px, 5vw, 24px)/1.2 var(--serif); color: #8a8d8b; }
+.sv-price__now { margin: 0; font: 700 clamp(56px, 16vw, 76px)/1.05 var(--serif); letter-spacing: -.02em; color: #0b0d0c; }
+.sv-price__now span { font-size: .42em; letter-spacing: 0; }
+.sv-price .sv-h2 { margin-top: 10px; font-size: clamp(28px, 7.4vw, 38px); color: #1f2433; }
+.sv-checks { list-style: none; margin: 18px auto 0; padding: 0; display: grid; gap: 14px; max-width: 24em; text-align: left; }
+.sv-checks li { display: flex; gap: 14px; align-items: flex-start; font: 500 clamp(18px, 4.8vw, 21px)/1.3 var(--serif); color: #1b1d1c; }
+.sv-checks svg { flex: none; width: 26px; height: 26px; margin-top: 1px; fill: none; stroke: #15803d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sv-price .sv-btn { margin-top: 28px; min-width: 240px; }
+.sv-price__alt { margin: 14px 0 0; font: 400 14px/1.4 var(--font-text); color: #4d4f4e; }
+
+@media (min-width: 760px) {
+  .sv-hero { padding-bottom: 48px; }
+  .sv-cards { gap: 18px; }
+  .sv-card--rev { padding: 18px; }
+  .sv-trust .sv-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; align-items: center; text-align: left; max-width: 920px; }
+  .sv-trust .sv-h2, .sv-trust__sub { margin-inline: 0; }
+  .sv-trust .sv-stage { margin-top: 0; grid-row: 1 / span 3; grid-column: 2; }
+  .sv-mini { margin-inline: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .sv-btn, .sv-btn svg, .sv-play { transition: none; } }
+
+/* the steps stay short on a phone: the numbered words, no pictures */
+#how { --hm: 2; }
+#how .section-head h2 { font-family: var(--serif); font-weight: 700; }
+@media (max-width: 639px) {
+  #how { --hm: 1; --h: 1; height: auto; min-height: 0; padding-block: 28px; }
+  #how .sv-vis { display: none; }
+  #how .section-head h2 { font-size: 26px; text-align: center; }
+  #how .card--open { padding-block: 10px; }
+}
 
 /* 3. the three steps: a picture of each, inside its card */
 .sv-vis { position: relative; height: 236px; border-radius: var(--r-lg); overflow: hidden; display: grid; place-items: center;
@@ -305,78 +402,74 @@
      panel reads as a white sheet flashing over a dark band, and the dark band is gone with
      the simplification (hero, trust, three steps, pricing, footer) -->
 
-<header class="nav nav--centre">
-  <div class="wrap nav__bar">
+<header class="sv-top">
+  <div class="sv-top__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo sv-logo" href="#top" aria-label="Stativa"><span aria-hidden="true">stat<span class="sv-logo__i">ı<i></i></span>va</span></a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#trust">Why video</a></div>
-      <div class="nav__item"><a class="nav__link" href="#how">How it works</a></div>
-      <div class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></div>
+    <a class="sv-top__logo sv-logo" href="#top" aria-label="Stativa"><span aria-hidden="true">stat<span class="sv-logo__i">ı<i></i></span>va</span></a>
+    <nav class="sv-top__links" aria-label="Main">
+      <a href="#pricing">Pricing</a>
+      <a href="https://app.stativa.website/login">Sign in</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="https://app.stativa.website/signup">Start your free trial</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__c">
-        <h1 id="hero-h">Video widget for local businesses</h1>
-        <p class="hero__lead">Most of your visitors are on a phone. Give them your face, your voice and a button that books the job. $17 a month.</p>
-        <p class="hero__real">Real videos only. No AI slop.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://app.stativa.website/signup">Start your free trial</a><a class="btn btn--secondary" href="#how">See how it works</a></div>
-      </div>
-      <div class="hero__window" data-fx="silk-folds" data-fx-seed="5" role="img" aria-label="A phone showing the Stativa panel: the owner's own video, a line about them and two buttons">
-        <!-- the video: assets/client/ugc.mp4 with ugc.jpg as its first frame -->
-        <div class="sv-phone" aria-hidden="true">
-          <span class="sv-phone__bar"><b>9:41</b><i></i><i></i></span>
+<div class="sv-flow">
+  <section class="sv-hero" aria-labelledby="hero-h">
+    <div class="sv-wrap">
+      <p class="sv-kick">Video widget for local businesses</p>
+      <h1 id="hero-h" class="sv-h1">Build trust and credibility with your customers through <em>personalized videos.</em></h1>
+      <p class="sv-hero__p">The one advantage customers can't copy is your company's personality. Customers don't just want to know what you sell. They want to know if they can trust you.</p>
+      <p class="sv-real">Real videos only. No AI slop.</p>
+      <div><a class="sv-btn" href="https://app.stativa.website/signup">Start one week free trial <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+      <p class="sv-note">No credit card required · 1 week free trial</p>
+      <div class="sv-cards" aria-hidden="false">
+        <div class="sv-card sv-card--rev" role="img" aria-label="A sample Google review, five stars">
+          <img src="assets/icons/google-icon.svg" alt="" width="26" height="26">
+          <b aria-hidden="true">★★★★★</b>
+          <p>Great service. Would recommend.</p>
+          <small>Sample review</small>
+          <i></i><i></i>
         </div>
-        <div class="sv-panel sv-panel--hero" aria-hidden="true">
-          <video class="sv-panel__vid" src="assets/client/ugc.mp4" poster="assets/client/ugc.jpg" width="360" height="640" muted loop playsinline autoplay preload="metadata"></video>
-          <span class="sv-panel__min">&#8722;</span>
-          <div class="sv-panel__side"><span class="sv-panel__ctl" data-g="sound"></span><span class="sv-panel__ctl" data-g="pause"></span></div>
-          <div class="sv-panel__foot">
-            <p class="sv-panel__h">Meet the person behind the business.</p>
-            <p class="sv-panel__p">A real face builds trust before the first call.</p>
-            <span class="sv-panel__cta sv-panel__cta--go">Get in touch<i>&#8594;</i></span>
-            <span class="sv-panel__cta">Leave us a review<i>★</i></span>
-            <span class="sv-panel__by">stat<span class="sv-logo__i">ı<i></i></span>va</span>
-          </div>
-          <span class="sv-panel__bar"><i></i></span>
-        </div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section" id="trust" data-moment="letters-assemble" aria-labelledby="trust-h">
-    <div class="wrap">
-      <h2 id="trust-h" class="mo-la__type">Build trust and credibility with your customers through personalized videos</h2>
-      <p class="mo-la__sub">Customers don't just want to know what you sell. They want to know if they can trust you.</p>
-      <div class="sv-trade">
-        <p class="t-label">Made for local businesses</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Plumbers</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Real estate</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M14.5 9.5 20 4M8.1 15.9 12 12"/></svg>Barbershops</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Retail stores</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Restaurants</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Electricians</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C10.5 4 7 3.5 5.5 6S5 12 7 14c1 1 1.5 3 1.5 5.5 0 1 1.5 1 2-.5.5-2 1-4 1.5-4s1 2 1.5 4c.5 1.5 2 1.5 2 .5 0-2.5.5-4.5 1.5-5.5 2-2 2.5-6 1-8.5S13.5 4 12 5.5z"/></svg>Dentists</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 17.5 17.5M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/></svg>Gyms</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Cleaners</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10zM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Landscapers</li>
-        </ul>
+        <button class="sv-card sv-card--vid sv-card--main" type="button" data-open-panel aria-label="Play the video">
+          <img src="assets/client/ugc-a.jpg" alt="" width="360" height="640"><span class="sv-play"></span>
+        </button>
+        <button class="sv-card sv-card--vid sv-card--side" type="button" data-open-panel aria-label="Play the video">
+          <img src="assets/client/ugc-b.jpg" alt="" width="360" height="640" loading="lazy"><span class="sv-play"></span>
+        </button>
       </div>
     </div>
   </section>
 
-  <section class="section" id="how" style="--hm: 2" aria-labelledby="how-h">
+  <section class="sv-why" aria-labelledby="why-h">
+    <div class="sv-wrap">
+      <h2 id="why-h" class="sv-h2">But why do businesses need a brand personality?</h2>
+      <span class="sv-bar"></span>
+      <p>A potential customer visits your website, interested in what you offer but unsure if they can trust you. They want to see the people behind the business, hear your story, and know that others have had a great experience with you. When you combine personal videos with genuine customer reviews, you give them the confidence to choose you over the competition.</p>
+    </div>
+  </section>
+
+  <section class="sv-trust" id="trust" aria-labelledby="trust-h">
+    <div class="sv-wrap">
+      <h2 id="trust-h" class="sv-h2">Don't let your visitors wander around a silent website.</h2>
+      <p class="sv-trust__sub"><b>stativa</b> lets you greet them, show them around, and help them out, just like you would in person.</p>
+      <button class="sv-mini" type="button" data-open-panel><span><img src="assets/client/ugc-a.jpg" alt="" width="74" height="74" loading="lazy"><i class="sv-play"></i></span>A friendly face before the first call</button>
+      <div class="sv-stage" role="img" aria-label="A phone showing the review step: a video, a request for a review, and buttons for Trustpilot, Google and Facebook">
+        <div class="sv-phone" aria-hidden="true"><span class="sv-phone__bar"><b>9:41</b><i></i><i></i></span></div>
+        <div class="sv-panel sv-panel--hero is-reviews" aria-hidden="true">
+          <video class="sv-panel__vid" src="assets/client/ugc.mp4" poster="assets/client/ugc-a.jpg" width="360" height="640" muted loop playsinline autoplay preload="metadata"></video>
+          <div class="sv-panel__foot">
+            <p class="sv-ask">Could you take a moment to leave us a review?<span>It really helps others find us.</span></p>
+            <span class="sv-rev"><span class="sv-rev__logo"><img src="assets/icons/trustpilot.svg" alt="" width="18" height="18"></span><span>Trustpilot</span><i>→</i></span><span class="sv-rev"><span class="sv-rev__logo"><img src="assets/icons/google-icon.svg" alt="" width="18" height="18"></span><span>Google Review</span><i>→</i></span><span class="sv-rev"><span class="sv-rev__logo"><img src="assets/icons/facebook.svg" alt="" width="18" height="18"></span><span>Facebook Review</span><i>→</i></span>
+            <div class="sv-trade sv-trade--panel"><p>Made for local businesses</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Plumbers</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Real estate</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M14.5 9.5 20 4M8.1 15.9 12 12"/></svg>Barbershops</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Retail stores</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Restaurants</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Electricians</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C10.5 4 7 3.5 5.5 6S5 12 7 14c1 1 1.5 3 1.5 5.5 0 1 1.5 1 2-.5.5-2 1-4 1.5-4s1 2 1.5 4c.5 1.5 2 1.5 2 .5 0-2.5.5-4.5 1.5-5.5 2-2 2.5-6 1-8.5S13.5 4 12 5.5z"/></svg>Dentists</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 17.5 17.5M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/></svg>Gyms</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Cleaners</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10zM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Landscapers</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+  <section class="section" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="how-h">How the widget works in three steps</h2>
@@ -430,50 +523,26 @@
     </div>
   </section>
 
-  <section class="section" id="pricing" style="--hm: 2" aria-labelledby="pricing-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="pricing-h">One plan, two ways to pay. <span class="muted">The first week is free.</span></h2>
-      </div>
-      <div class="grid grid--top">
-        <div class="span-4 stack-4">
-          <ul class="rows">
-            <li><span class="rows__name">The widget on your website</span><p>Your video and your buttons, on the pages you choose.</p></li>
-            <li><span class="rows__name">Your personalised review link and QR code</span><p>Google, Trustpilot and Facebook behind one link.</p></li>
-            <li><span class="rows__name">Video testimonials</span><p>Customers record them on their phone. You keep them and show them.</p></li>
-            <li><span class="rows__name">A review collection on your site</span><p>The best reviews, shown where visitors decide.</p></li>
-          </ul>
-          <div class="sv-runs">
-            <p class="t-label">Runs on</p>
-            <div class="sv-runs__marks">
-              <img data-icon="wordpress" src="assets/icons/wordpress.svg" alt="WordPress" width="30" height="30" loading="lazy" decoding="async">
-              <img data-icon="shopify" src="assets/icons/shopify.svg" alt="Shopify" width="30" height="30" loading="lazy" decoding="async">
-              <img data-icon="squarespace" src="assets/icons/squarespace.svg" alt="Squarespace" width="30" height="30" loading="lazy" decoding="async">
-              <img data-icon="framer" src="assets/icons/framer.svg" alt="Framer" width="30" height="30" loading="lazy" decoding="async">
-              <img data-icon="wix" src="assets/icons/wix.svg" alt="Wix" width="30" height="30" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </div>
-        <div class="card card--plan span-4 start-5">
-          <h3>Monthly</h3>
-          <p class="t-small muted">For trying it on one site first.</p>
-          <p class="price">$25<span class="muted"> / month</span></p>
-          <p>Billed every month. Cancel in Settings and you are not billed again.</p>
-          <p>The first week costs nothing either way.</p>
-          <a class="btn btn--secondary btn--wide" href="https://app.stativa.website/signup">Choose monthly</a>
-        </div>
-        <div class="card card--plan is-featured span-4 start-9">
-          <span class="badge">Most popular</span>
-          <h3>Yearly</h3>
-          <p class="t-small muted">For a site you are keeping.</p>
-          <p class="price">$17<span class="muted"> / month</span></p>
-          <p>Billed once a year, $204. That is $96 less than paying monthly.</p>
-          <p>A year runs to its end if you cancel inside it.</p>
-          <a class="btn btn--primary btn--wide" href="https://app.stativa.website/signup">Choose yearly</a>
-        </div>
-      </div>
+  <div class="sv-flow">
+  <section class="sv-price" id="pricing" aria-labelledby="pricing-h">
+    <div class="sv-price__card">
+      <span class="sv-pill">– Limited time offer –</span>
+      <p class="sv-price__bill">Billed annually</p>
+      <p class="sv-price__was"><s>$25/mo</s></p>
+      <p class="sv-price__now">$17<span>/mo</span></p>
+      <h2 id="pricing-h" class="sv-h2">what you get:</h2>
+      <ul class="sv-checks">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>1 week free trial</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Embed the video widget on your website</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Get a personalised link and QR code to ask for reviews</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Collect and store video testimonials</li>
+      </ul>
+      <a class="sv-btn" href="https://app.stativa.website/signup">Get started <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <p class="sv-price__alt">Prefer monthly? $25 a month, cancel any time. The first week is free either way.</p>
     </div>
   </section>
+</div>
+
 
 </main>
 

@@ -175,6 +175,7 @@ function boot() {
 
   panel.addEventListener('click', () => { if (state === 'mini') setState('full'); });
   bubble.addEventListener('click', () => setState('mini'));
+  document.querySelectorAll('[data-open-panel]').forEach((b) => b.addEventListener('click', () => setState('full')));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state === 'full') setState('mini'); });
 
   // the page's own link, the bubble and the panel are never in each other's way
