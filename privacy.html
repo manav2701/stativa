@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Privacy: what Stativa stores and why</title>
-<meta name="description" content="The data Stativa keeps about a business and about the visitors who watch a video on its website.">
+<title>Privacy Policy: what Stativa collects and why</title>
+<meta name="description" content="What Stativa collects about its customers, the visitors who watch a widget and the people who leave a review, why, who it is shared with and how to use your rights.">
+<link rel="canonical" href="https://stativa.website/privacy.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,34 +22,115 @@
   --font-text: "Funnel Sans", system-ui, sans-serif;
   --display-weight: 400; --display-tracking: -0.03em; --display-tracking-xl: -0.04em;
 }
-.doc { max-width: 62ch; padding: 96px 0 120px; }
-.doc h1 { margin: 0 0 var(--s-6); }
+.doc { max-width: 70ch; padding: 80px 0 120px; }
+.doc h1 { margin: 0 0 var(--s-3); }
+.doc .doc__meta { color: var(--muted); margin: 0 0 var(--s-6); }
 .doc h2 { font-size: var(--t-h3); margin: var(--s-8) 0 var(--s-3); }
-.doc p { margin: 0 0 var(--s-4); }
+.doc h3 { font-size: var(--t-body); font-weight: 600; margin: var(--s-5) 0 var(--s-2); }
+.doc p, .doc li { margin: 0 0 var(--s-3); line-height: 1.6; }
+.doc ul { list-style: disc; padding-left: 1.25em; margin: 0 0 var(--s-4); }
+.doc a { text-decoration: underline; text-underline-offset: 3px; }
+.doc .doc__toc { margin: 0 0 var(--s-7); padding: var(--s-4) var(--s-5); background: var(--surface); border-radius: var(--r-lg); }
+.doc .doc__toc ol { margin: 0; padding-left: 1.25em; columns: 2; column-gap: var(--s-6); }
+.doc .doc__toc li { margin: 0 0 6px; break-inside: avoid; }
+.doc table { width: 100%; border-collapse: collapse; margin: 0 0 var(--s-5); font-size: var(--t-small); }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid rgb(11 13 12 / .12); }
+.doc th { font-weight: 600; }
+@media (max-width: 639px) { .doc { padding: 56px 0 80px; } .doc .doc__toc ol { columns: 1; } }
 </style>
 </head>
 <body>
 <main id="top">
   <div class="wrap doc">
-    <p><a class="link" href="index.html">Stativa</a></p>
-    <h1>Privacy</h1>
-    <p>Stativa is a video widget that a business puts on its own website, and a link it sends customers to ask for a review. This page says what is stored on each side of that.</p>
-
-    <h2>The business that pays for Stativa</h2>
-    <p>An account holds a first name, an email address, the website the widget runs on and the kind of business it is. These are the four things asked for at sign-up. Billing is handled by the payment provider; card numbers never reach Stativa.</p>
-    <p>The videos uploaded to an account, and the videos customers record through a review link, are stored for that account and shown only where the account chooses to show them.</p>
-
-    <h2>Visitors to a business's website</h2>
-    <p>When the widget is loaded, Stativa records that it was shown, that the video was played, how far it ran and which button was pressed, with the page it happened on. It does not set an advertising identifier and does not sell or pass this on to anyone who advertises.</p>
-
-    <h2>Review links</h2>
-    <p>A review link sends the customer to Trustpilot, Google or Facebook, or to a page where they can record a video. What happens on Trustpilot, Google or Facebook is covered by their own policies, not by this one.</p>
-
-    <h2>Keeping and deleting</h2>
-    <p>Delete a video in the editor and it is removed from storage. Close an account and its videos, review data and widget settings are deleted within 30 days.</p>
-
-    <h2>Asking</h2>
-    <p>Write to ask what is held about you, to correct it or to have it deleted. The address to write to belongs on this page and is not set yet.</p>
+    <p><a class="link" href="index.html">&larr; Stativa</a></p>
+    <h1>Privacy Policy</h1>
+    <p class="doc__meta">Last updated 6 December 2026</p>
+    <p>We collect as little as the service needs, we never sell it, and we say plainly what happens to it. This page is the full detail.</p>
+    <nav class="doc__toc" aria-label="On this page"><ol>
+      <li><a href="#who-we-are-and-what-this-covers">Who we are and what this covers</a></li>
+      <li><a href="#roles-who-is-responsible-for-which-data">Roles: who is responsible for which data</a></li>
+      <li><a href="#what-we-collect-from-our-customers">What we collect from our customers</a></li>
+      <li><a href="#what-the-widget-collects-about-visitors">What the widget collects about visitors</a></li>
+      <li><a href="#what-review-links-collect-about-reviewers">What review links collect about reviewers</a></li>
+      <li><a href="#our-own-website">Our own website</a></li>
+      <li><a href="#cookies-in-the-stativa-app">Cookies in the Stativa app</a></li>
+      <li><a href="#who-we-share-data-with">Who we share data with</a></li>
+      <li><a href="#where-data-is-processed">Where data is processed</a></li>
+      <li><a href="#how-long-we-keep-data">How long we keep data</a></li>
+      <li><a href="#your-rights">Your rights</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#changes-to-this-policy">Changes to this policy</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol></nav>
+    <h2 id="who-we-are-and-what-this-covers">Who we are and what this covers</h2>
+    <p>Stativa ("Stativa", "we", "us") provides a video widget that a business places on its own website, and a review link and QR code that the business sends to its customers. This policy explains what personal data we handle, why, who we share it with, and the rights you have over it.</p>
+    <p>It covers three groups of people, and the section on each says whose data it is and who decides what happens to it:</p>
+    <ul>
+      <li><strong>Our customers</strong>: the people and businesses who sign up for Stativa.</li>
+      <li><strong>Visitors</strong>: people who watch a Stativa widget on a customer's website.</li>
+      <li><strong>Reviewers</strong>: people who open a customer's review link or scan its QR code, and who may leave a written or video review.</li>
+    </ul>
+    <p>It also covers people who simply read our own website, stativa.website.</p>
+    <h2 id="roles-who-is-responsible-for-which-data">Roles: who is responsible for which data</h2>
+    <p>For the data of <strong>our customers</strong> we are the controller: we decide why and how it is handled.</p>
+    <p>For data about <strong>visitors</strong> and <strong>reviewers</strong>, the customer is the controller, because it chooses to put the widget and the review link in front of its own audience and decides what to do with the results. We act as its processor and handle that data only to provide the service and on the customer's documented instructions, as set out in our <a href="terms.html#data-processing">Terms</a>. If you are a visitor or a reviewer and want to use your rights, the business whose website or review link you used is the first place to ask. We will help you reach them, and we will answer you directly where the law says we must.</p>
+    <h2 id="what-we-collect-from-our-customers">What we collect from our customers</h2>
+    <table>
+      <thead><tr><th>Data</th><th>Why we need it</th><th>Legal basis</th></tr></thead>
+      <tbody>
+        <tr><td>First name, email address, password (stored only as a salted one-way hash), website address, type of business</td><td>To create and secure your account, set up your widget and contact you about the service</td><td>Contract</td></tr>
+        <tr><td>Videos, text, colours, button labels and links you add</td><td>To store them and show them where you choose</td><td>Contract</td></tr>
+        <tr><td>Plan, trial dates, invoices and payment status. Card details go straight to our payment processor and never reach our servers</td><td>To bill you, keep accounts and meet tax duties</td><td>Contract; legal obligation</td></tr>
+        <tr><td>Messages you send us</td><td>To answer you and improve the service</td><td>Legitimate interests</td></tr>
+        <tr><td>Sign-in and security events (time, success or failure)</td><td>To keep accounts safe and investigate abuse</td><td>Legitimate interests</td></tr>
+      </tbody>
+    </table>
+    <h2 id="what-the-widget-collects-about-visitors">What the widget collects about visitors</h2>
+    <p>When a customer's widget loads, it records that it was shown, that the video was played, how far the video ran and which button was pressed, together with the address of the page it happened on and the time. These counts are shown to the customer in its dashboard.</p>
+    <p>The widget does <strong>not</strong> set cookies, does not use an advertising or tracking identifier, does not build a profile of a person, and does not follow a visitor from one website to another. We do not store the visitor's IP address with these records. Like any web request, the visitor's IP address is seen by our servers and our hosting provider while the request is handled, and is used only to deliver the response and to protect against abuse.</p>
+    <p>Because nothing is stored on the visitor's device, the widget does not need a cookie banner. The customer remains responsible for describing its own use of the widget in its own privacy notice.</p>
+    <h2 id="what-review-links-collect-about-reviewers">What review links collect about reviewers</h2>
+    <p>A review link sends a reviewer to Google, Trustpilot or Facebook, or to a page where they can record a video. If they follow a link to Google, Trustpilot or Facebook, what happens next is governed by that service's own policy, not ours.</p>
+    <p>If a reviewer records a video through a Stativa review page, we store the recording and anything they type with it (such as a first name or a caption) for the business that asked for it, and tell the reviewer so on the page before they send it. The business decides whether to show it on its website. A reviewer can ask the business, or us, to delete their video at any time.</p>
+    <h2 id="our-own-website">Our own website</h2>
+    <p>stativa.website does not use cookies, advertising trackers or analytics that identify you. Our hosting provider keeps ordinary server logs (such as IP address, time and page requested) for a short period for security and reliability. If we add analytics later, we will use a privacy-respecting tool that does not require consent and will update this page first.</p>
+    <h2 id="cookies-in-the-stativa-app">Cookies in the Stativa app</h2>
+    <p>When you are signed in to the Stativa app we use one essential cookie that keeps you signed in. It is strictly necessary for the service you asked for, so it does not need your consent. We do not use advertising or cross-site tracking cookies.</p>
+    <h2 id="who-we-share-data-with">Who we share data with</h2>
+    <p>We do not sell personal data and we do not share it for advertising. We use a small number of service providers who handle data only on our instructions and under written terms:</p>
+    <table>
+      <thead><tr><th>Provider</th><th>What it does for us</th></tr></thead>
+      <tbody>
+        <tr><td>Vercel</td><td>Hosts our website and application and delivers the widget</td></tr>
+        <tr><td>Neon</td><td>Hosts our database</td></tr>
+        <tr><td>Our payment processor</td><td>Takes payments, handles card data and issues receipts</td></tr>
+        <tr><td>Our email provider</td><td>Sends account and billing emails</td></tr>
+        <tr><td>Our video storage provider</td><td>Stores and delivers uploaded videos</td></tr>
+      </tbody>
+    </table>
+    <p>We may also disclose data where the law requires it, to protect people from harm, or to a buyer if the business is sold, in which case this policy continues to apply to the data. We will name the specific payment, email and storage providers on this page when they are chosen, and tell account holders by email if we add a provider that handles their data.</p>
+    <h2 id="where-data-is-processed">Where data is processed</h2>
+    <p>Our providers may process data in countries outside your own, including the United States. Where the law requires a safeguard for those transfers, we rely on approved standard contractual clauses or an equivalent mechanism with the provider.</p>
+    <h2 id="how-long-we-keep-data">How long we keep data</h2>
+    <ul>
+      <li><strong>Account data, videos and settings:</strong> while your account is open. When you close it we delete them within 30 days. Encrypted backups are overwritten within a further 35 days.</li>
+      <li><strong>Widget counts:</strong> for as long as the account is open, then deleted with it.</li>
+      <li><strong>Invoices and payment records:</strong> for the period tax and accounting law requires, usually seven years.</li>
+      <li><strong>Security logs:</strong> for up to 12 months.</li>
+      <li><strong>A video you delete in the app:</strong> removed from storage straight away and from backups within 35 days.</li>
+    </ul>
+    <h2 id="your-rights">Your rights</h2>
+    <p>Depending on where you live, including under the UK and EU GDPR and under California law, you may have the right to know what we hold about you, to receive a copy, to correct it, to have it deleted, to restrict or object to certain handling, to take your data to another service, and to withdraw consent where we rely on it. You also have the right not to be treated worse for using these rights. We do not sell or share personal data as those terms are defined in California law.</p>
+    <p>To use a right, write to <a href="mailto:hello@stativa.website">hello@stativa.website</a>. We will ask you to confirm who you are, and reply within one month (45 days under California law). If you are not satisfied, you can complain to your data protection authority. In the UK that is the Information Commissioner's Office, and in the EU it is the authority in your country.</p>
+    <h2 id="security">Security</h2>
+    <p>We encrypt data in transit with HTTPS and at rest with our providers, store passwords only as salted one-way hashes, limit staff access to what the work needs, and keep video files private to the account that owns them until the owner chooses to show them. No system is perfectly secure. If a breach affects your data we will tell you and the authorities as the law requires.</p>
+    <h2 id="children">Children</h2>
+    <p>Stativa is built for businesses. It is not directed at children, and we do not knowingly collect data from anyone under 16. If you believe a child has given us data, write to us and we will delete it.</p>
+    <h2 id="changes-to-this-policy">Changes to this policy</h2>
+    <p>If we change this policy in a way that matters, we will email account holders and update the date above before the change takes effect.</p>
+    <h2 id="contact">Contact</h2>
+    <p>Questions or requests about this policy: <a href="mailto:hello@stativa.website">hello@stativa.website</a>.</p>
   </div>
 </main>
 </body>

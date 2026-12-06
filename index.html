@@ -41,13 +41,6 @@
 }
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
-<link rel="stylesheet" href="assets/ui/slider/fragment.css">
-<link rel="stylesheet" href="assets/ui/notify/fragment.css">
-<link rel="stylesheet" href="assets/ui/integrations/fragment.css">
-<link rel="stylesheet" href="assets/ui/files/fragment.css">
-<link rel="stylesheet" href="assets/ui/code/fragment.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -136,39 +129,88 @@
   .sv-panel__cta { height: 33px; font-size: 12px; }
 }
 @media (max-width: 639px) {
-  .hero__window { --sv-pw: 224px; --sv-ph: 374px; }
-  .hero--centred .hero__window > .ly-piece.sv-browser { display: none; }
-  .hero__window > .sv-phone, .hero__window > .sv-panel--hero {
-    left: calc(50% - var(--sv-pw) / 2); }
-  .sv-phone { top: 8px; border-radius: 30px; } .sv-panel--hero { top: 16px; border-radius: 24px; }
-  .sv-panel__h { font-size: 12px; } .sv-panel__p { display: none; }
-  .sv-panel__cta { height: 30px; font-size: 11px; padding: 0 10px; }
-  .sv-panel__side { bottom: 60px; }
+  /* the live widget sits over the site on a phone, so the hero's own phone is left out */
+  .hero__window > .sv-phone, .hero__window > .sv-panel--hero { display: none; }
+  .hero--centred .hero__window > .ly-piece.sv-browser { left: 16px; right: 16px; top: 24px; width: auto; }
+  .sv-browser__bar { height: 30px; padding: 0 10px; } .sv-url { font-size: 10px; height: 18px; }
+  .sv-page { height: 300px; padding: 14px; } .sv-page__nav span { display: none; } .sv-page__nav b { font-size: 14px; }
+  .sv-page__h { margin-top: 22px; font-size: 26px; max-width: 220px; } .sv-page__p { font-size: 12px; max-width: 220px; }
 }
 
-/* 1b. the live panel: the product running on its own page */
-.sv-bubble { position: fixed; z-index: 60; left: 20px; bottom: calc(var(--bar, 0px) + 20px);
+/* 1b. the live panel: Stativa's own widget running on its own page.
+   Three states on one element: mini (open on load, muted, small), full (sound on, buttons, the whole
+   screen on a phone), closed (only the bubble). */
+.sv-bubble { position: fixed; z-index: 60; left: 16px; bottom: calc(var(--bar, 0px) + 16px);
   width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; overflow: hidden;
   background: #15171a; box-shadow: 0 10px 28px rgb(11 13 12 / .34), 0 0 0 3px #ffffff;
   cursor: pointer; transition: transform var(--dur-2) var(--ease); }
+.sv-bubble[hidden] { display: none; }
 .sv-bubble:hover { transform: translateY(-2px) scale(1.03); }
 .sv-bubble > img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sv-bubble__play { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px;
   border-radius: 50%; background: rgb(255 255 255 / .92); }
 .sv-bubble__play::after { content: ""; position: absolute; left: 10px; top: 7px;
   border: 6px solid transparent; border-left: 9px solid #0b0d0c; border-right: 0; }
-.sv-panel--live { position: fixed; z-index: 61; left: 20px; bottom: calc(var(--bar, 0px) + 20px);
-  width: 300px; height: 533px; box-shadow: 0 24px 60px rgb(11 13 12 / .38); }
+
+.sv-panel--live { --w: 232px; --h: 412px; position: fixed; z-index: 61; left: 16px; bottom: calc(var(--bar, 0px) + 16px);
+  width: var(--w); height: var(--h); max-height: calc(100svh - 32px); cursor: pointer;
+  box-shadow: 0 24px 60px rgb(11 13 12 / .38);
+  transition: width .32s var(--ease), height .32s var(--ease), border-radius .32s var(--ease), left .32s var(--ease), bottom .32s var(--ease); }
+.sv-panel--live.is-full { --h: min(calc(100svh - 32px), 860px); --w: calc(var(--h) * 9 / 16); cursor: default; }
+.sv-panel--live[hidden] { display: none; }
+.sv-scrim { position: fixed; inset: 0; z-index: 60; background: rgb(11 13 12 / .52); opacity: 0; pointer-events: none;
+  transition: opacity .3s var(--ease); }
+.sv-scrim.is-on { opacity: 1; pointer-events: auto; }
 .sv-panel--live .sv-panel__h { font-size: 15px; }
 .sv-panel--live .sv-panel__p { font-size: 13px; }
-.sv-panel--live .sv-panel__cta { height: 42px; font-size: 14px; cursor: pointer; }
+.sv-panel--live .sv-panel__cta { height: 44px; font-size: 14px; cursor: pointer; text-decoration: none; }
 .sv-panel--live .sv-panel__cta:hover { transform: translateY(-2px); }
-.sv-panel--live .sv-panel__min, .sv-panel--live .sv-panel__back,
-.sv-panel--live .sv-panel__ctl { cursor: pointer; }
+.sv-panel--live .sv-panel__min, .sv-panel--live .sv-panel__back, .sv-panel--live .sv-panel__ctl { cursor: pointer; border: 0; padding: 0; }
+.sv-panel--live::after { height: 78%; background: linear-gradient(to top, rgb(9 11 10 / .96) 24%, rgb(9 11 10 / .7) 58%, transparent); }
+.sv-panel--live .sv-panel__side { bottom: auto; top: 52px; }
+.sv-trade--panel li { white-space: nowrap; }
+.sv-panel__x { position: absolute; z-index: 3; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 50%; border: 0; padding: 0;
+  background: rgb(9 11 10 / .5); color: #ffffff; font: 500 16px/1 var(--font-text); cursor: pointer; }
+.sv-panel__grow { position: absolute; z-index: 3; top: 10px; left: 10px; width: 28px; height: 28px; border-radius: 50%;
+  background: rgb(9 11 10 / .5); }
+.sv-panel__grow::before, .sv-panel__grow::after { content: ""; position: absolute; width: 8px; height: 8px; border: 2px solid #ffffff; }
+.sv-panel__grow::before { left: 7px; top: 7px; border-right: 0; border-bottom: 0; }
+.sv-panel__grow::after { right: 7px; bottom: 7px; border-left: 0; border-top: 0; }
+.sv-panel--live:not(.is-full) .sv-panel__min, .sv-panel--live:not(.is-full) .sv-panel__side,
+.sv-panel--live:not(.is-full) .sv-panel__cta, .sv-panel--live:not(.is-full) .sv-panel__p,
+.sv-panel--live:not(.is-full) .sv-panel__back, .sv-panel--live:not(.is-full) .sv-ask,
+.sv-panel--live:not(.is-full) .sv-trade--panel { display: none; }
+.sv-panel--live.is-full .sv-panel__x, .sv-panel--live.is-full .sv-panel__grow { display: none; }
+.sv-panel--live:not(.is-full) .sv-panel__foot { padding-bottom: 20px; }
+.sv-panel--live:not(.is-full) .sv-panel__h { font-size: 14px; }
+.sv-panel--live:not(.is-full) .sv-panel__by { display: none; }
+
+/* the review step: a line, three buttons and who the product is made for */
+.sv-ask { margin: 0 0 4px; font: 500 15px/1.35 var(--font-text); color: #ffffff; }
+.sv-ask span { display: block; margin-top: 4px; font-weight: 400; font-size: 13px; color: rgb(255 255 255 / .78); }
+.sv-rev { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 14px 0 8px; border-radius: 99px;
+  border: 1.5px solid rgb(255 255 255 / .82); color: #ffffff; text-decoration: none; background: rgb(9 11 10 / .35);
+  font: 500 14px/1 var(--font-text); transition: transform var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease); }
+.sv-rev:hover { transform: translateY(-2px); background: rgb(9 11 10 / .6); }
+.sv-rev__logo { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center; }
+.sv-rev__logo img { width: 18px; height: 18px; object-fit: contain; display: block; }
+.sv-rev > span:nth-child(2) { margin: 0 auto; }
+.sv-rev > i { font-style: normal; opacity: .85; }
+.sv-trade--panel { margin-top: 6px; display: grid; gap: 8px; }
+.sv-trade--panel > p { margin: 0; display: flex; align-items: center; gap: 8px; font: 500 11px/1 var(--font-text); color: rgb(255 255 255 / .8); }
+.sv-trade--panel > p::before, .sv-trade--panel > p::after { content: ""; flex: 1; height: 1px; background: rgb(255 255 255 / .3); }
+.sv-trade--panel ul { margin: 0; padding: 0; list-style: none; display: flex; justify-content: space-between; gap: 4px; }
+.sv-trade--panel li { flex: 1; display: grid; justify-items: center; gap: 5px; font: 400 9.5px/1.2 var(--font-text); color: rgb(255 255 255 / .82); text-align: center; }
+.sv-trade--panel svg { width: 20px; height: 20px; fill: none; stroke: #ffffff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
 @media (max-width: 639px) {
-  .sv-bubble { width: 56px; height: 56px; left: 14px; bottom: calc(var(--bar, 0px) + 14px); }
-  .sv-panel--live { right: 12px; left: 12px; width: auto; height: min(78svh, 560px);
-    bottom: calc(var(--bar, 0px) + 12px); }
+  .sv-bubble { width: 56px; height: 56px; left: 12px; bottom: calc(var(--bar, 0px) + 12px); }
+  .sv-panel--live { --w: 164px; --h: 292px; left: 12px; bottom: calc(var(--bar, 0px) + 12px); }
+  .sv-panel--live .sv-panel__h { font-size: 12px; }
+  .sv-panel--live.is-full { --w: 100vw; --h: 100svh; left: 0; bottom: 0; max-height: none; border-radius: 0; }
+  .sv-panel--live.is-full .sv-panel__foot { padding: 0 18px calc(18px + env(safe-area-inset-bottom)); }
+  .sv-panel--live.is-full .sv-panel__min, .sv-panel--live.is-full .sv-panel__back { top: calc(14px + env(safe-area-inset-top)); }
+  .sv-scrim { display: none; }
 }
 
 /* 1b2. a section is at least its screens tall and grows past them on a short window or a zoomed page,
@@ -196,62 +238,46 @@
 .sv-runs__marks img { width: 30px; height: 30px; display: block; transition: transform var(--dur-2) var(--ease); }
 .sv-runs__marks img:hover { transform: translateY(-2px); }
 
-/* 2. the app frame (sections-library.md, app-frame) */
-.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7);
-  background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-@media (max-width: 1023px) {
-  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .app > .app__pane--list { max-height: 252px; }
-  .app > .app__pane--list::after { display: none; }
-  .app .ui-win__side { display: none; }
-  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-}
-@media (max-width: 639px) {
-  .app.ui { grid-template-rows: minmax(0, 1fr); }
-  .app > .app__pane--list { display: none; }
-  .app > .app__pane + .app__pane { border-top: 0; }
-}
+/* 2. the trust statement's own size: its sentence is long, so the type is set for it per breakpoint */
+#trust .mo-la__type { font-size: clamp(40px, 5.6vw, 84px); line-height: 1.02; max-width: 16ch; }
+#trust .mo-la__sub { max-width: 40ch; }
+.sv-trade { margin-top: var(--s-7); display: grid; gap: var(--s-4); }
+.sv-trade > p { margin: 0; color: var(--muted); }
+.sv-trade ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-5) var(--s-7); }
+.sv-trade li { display: flex; align-items: center; gap: 12px; font: 500 16px/1.2 var(--font-text); color: var(--ink); }
+.sv-trade svg { width: 28px; height: 28px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 640px) and (max-width: 1023px) { #trust .mo-la__type { font-size: clamp(60px, 9vw, 84px); max-width: 15ch; } #trust .mo-la__sub { font-size: 20px; } .sv-trade li { font-size: 18px; } }
+@media (max-width: 639px) { #trust .mo-la__type { font-size: clamp(34px, 10.4vw, 48px); } .sv-trade ul { gap: var(--s-4) var(--s-5); } }
 
-/* 3. the feature group's one panel height */
-#features .panel { --p-h: 318px; }
-@media (max-width: 639px) { #features .panel { --p-h: 186px; } }
-
-/* 3b. the statement's own type: a size per breakpoint that keeps its four words on one line */
-@media (min-width: 1024px) { #code .mo-la__type { font-size: clamp(68px, 7.2vw, 96px); } }
-.sv-steps { margin-top: var(--s-6); max-width: 52ch; }
-@media (min-width: 640px) and (max-width: 1023px) { #code .mo-la__type { font-size: clamp(96px, 17vw, 150px); } }
-@media (max-width: 639px) { #code .mo-la__type { font-size: clamp(56px, 19vw, 96px); } }
-
-@media (max-width: 639px) {
-  #questions .ui-code__pre { font-size: 12px; }
-  #questions .ui-code__ln { padding: 0 10px 0 38px; }
-}
-
-/* 4. the review request the customer opens, inside the dark band's frame */
-.rv-card { width: 100%; max-width: 420px; margin-inline: auto; padding: 20px; border-radius: 16px;
-  background: var(--surface); border: 1px solid rgb(255 255 255 / .10); }
-.rv-card__who { margin: 0; font: 500 13px/1.4 var(--font-text); color: var(--muted); }
-.rv-card__ask { margin: 6px 0 18px; font: var(--display-weight) 20px/1.3 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
-.rv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.rv-list li { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 14px; border-radius: 10px;
-  background: rgb(255 255 255 / .07); font: 500 15px/1 var(--font-text); color: var(--ink); }
-.rv-list li img { width: 22px; height: 22px; object-fit: contain; }
-.rv-list li span { margin-right: auto; }
-.rv-list li::after { content: "\2192"; color: var(--muted); }
-.rv-card__label { margin: 18px 0 8px; font: 500 12px/1.4 var(--font-text); letter-spacing: .01em; color: var(--muted); }
-.rv-list--links li { height: 44px; background: transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); }
-.rv-card__foot { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 16px;
-  border-top: 1px solid rgb(255 255 255 / .10); font: 400 14px/1.4 var(--font-text); color: var(--muted); }
-.rv-card__qr { flex: 0 0 44px; height: 44px; border-radius: 7px; background: #ffffff;
-  background-image: repeating-linear-gradient(90deg, #0b0d0c 0 4px, transparent 4px 8px), repeating-linear-gradient(0deg, #0b0d0c 0 4px, transparent 4px 8px);
-  background-size: 8px 8px; background-position: 6px 6px; box-shadow: inset 0 0 0 6px #ffffff; }
-@media (max-width: 639px) { .rv-card { padding: 16px; } .rv-list li { height: 46px; font-size: 14px; } }
+/* 3. the three steps: a picture of each, inside its card */
+.sv-vis { position: relative; height: 236px; border-radius: var(--r-lg); overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(160deg, #efe6d8, #d9c7a8); }
+.sv-step__n { display: block; margin-top: var(--s-4); font: 500 13px/1 var(--font-mono); color: var(--muted); letter-spacing: .02em; }
+.sv-up { width: min(78%, 280px); padding: 12px; border-radius: 14px; background: #ffffff; box-shadow: 0 10px 26px rgb(11 13 12 / .14); display: grid; gap: 10px; }
+.sv-up__row { display: flex; align-items: center; gap: 10px; }
+.sv-up__thumb { flex: none; width: 46px; height: 62px; border-radius: 8px; object-fit: cover; }
+.sv-up__name { margin: 0; font: 500 13px/1.3 var(--font-text); color: #0b0d0c; }
+.sv-up__meta { margin: 2px 0 0; font: 400 12px/1.3 var(--font-text); color: #4d4f4e; }
+.sv-up__bar { height: 6px; border-radius: 99px; background: #e4e6e5; overflow: hidden; }
+.sv-up__bar > i { display: block; height: 100%; width: 100%; background: #15803d; }
+.sv-up__done { margin: 0; font: 500 12px/1 var(--font-text); color: #15803d; }
+.sv-cus { width: min(78%, 280px); padding: 14px; border-radius: 14px; background: #ffffff; box-shadow: 0 10px 26px rgb(11 13 12 / .14); display: grid; gap: 12px; }
+.sv-cus__label { margin: 0; font: 500 12px/1 var(--font-text); color: #4d4f4e; }
+.sv-cus__sw { display: flex; gap: 10px; }
+.sv-cus__sw i { width: 26px; height: 26px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgb(11 13 12 / .12); }
+.sv-cus__sw i:nth-child(1) { background: #15803d; outline: 2px solid #0b0d0c; outline-offset: 2px; }
+.sv-cus__sw i:nth-child(2) { background: #0b0d0c; } .sv-cus__sw i:nth-child(3) { background: #1d4ed8; } .sv-cus__sw i:nth-child(4) { background: #c2410c; }
+.sv-cus__btn { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 14px; border-radius: 10px;
+  background: #15803d; color: #ffffff; font: 500 14px/1 var(--font-text); }
+.sv-cus__btn::after { content: "\2192"; }
+.sv-gen { width: min(78%, 280px); padding: 14px; border-radius: 14px; background: #ffffff; box-shadow: 0 10px 26px rgb(11 13 12 / .14); display: grid; gap: 12px; justify-items: center; }
+.sv-gen__qr { width: 92px; height: 92px; border-radius: 8px; background: #ffffff;
+  background-image: repeating-linear-gradient(90deg, #0b0d0c 0 5px, transparent 5px 10px), repeating-linear-gradient(0deg, #0b0d0c 0 5px, transparent 5px 10px);
+  background-size: 10px 10px; box-shadow: inset 0 0 0 7px #ffffff; }
+.sv-gen__logos { display: flex; gap: 10px; align-items: center; }
+.sv-gen__logos img { width: 22px; height: 22px; object-fit: contain; display: block; }
+.sv-gen__label { margin: 0; font: 500 12px/1 var(--font-text); color: #4d4f4e; }
+@media (max-width: 1023px) { #how .grid { row-gap: var(--s-6); } }
 </style>
 </head>
 <body>
@@ -260,18 +286,17 @@
      rhythm dark-band (dealt space, re-dealt because the dealt moment line-carries-colour
      needs a section on a ground other than the one before it), buttons pill, mark stack,
      ground sand, effect silk-folds (the hero's window frame)
-     moments: letters-assemble (#code); the dealt line-carries-colour was dropped from
-     #reviews: its inset panel in the old ground reads as a white sheet flashing over the
-     dark band as it scrolls in -->
+     moments: letters-assemble (#trust); the dealt line-carries-colour was dropped: its inset
+     panel reads as a white sheet flashing over a dark band, and the dark band is gone with
+     the simplification (hero, trust, three steps, pricing, footer) -->
 
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo sv-logo" href="#top" aria-label="Stativa"><span aria-hidden="true">stat<span class="sv-logo__i">ı<i></i></span>va</span></a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#widget">Widget</a></div>
-      <div class="nav__item"><a class="nav__link" href="#features">Features</a></div>
-      <div class="nav__item"><a class="nav__link" href="#reviews">Reviews</a></div>
+      <div class="nav__item"><a class="nav__link" href="#trust">Why video</a></div>
+      <div class="nav__item"><a class="nav__link" href="#how">How it works</a></div>
       <div class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></div>
     </nav>
     <div class="nav__actions">
@@ -289,7 +314,7 @@
       <div class="hero__c">
         <h1 id="hero-h">Video widget for local businesses</h1>
         <p class="hero__lead">Most of your visitors are on a phone. Give them your face, your voice and a button that books the job. $17 a month.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#pricing">Start your free trial</a><a class="btn btn--secondary" href="#widget">See the widget</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="#pricing">Start your free trial</a><a class="btn btn--secondary" href="#how">See how it works</a></div>
       </div>
       <div class="hero__window" data-fx="silk-folds" data-fx-seed="5" role="img" aria-label="A phone with the Stativa panel open over a barber shop's site: the owner's video, a line about him and two buttons, Book a cut and Why come to us">
         <!-- CLIENT FILE the owner's video: assets/client/demo-1.mp4 and demo-2.mp4 (540x960, H.264,
@@ -317,7 +342,7 @@
             <p class="sv-panel__h">Marc cuts hair on Northgate.</p>
             <p class="sv-panel__p">Thirty years on the same street.</p>
             <span class="sv-panel__cta sv-panel__cta--go">Book a cut<i>&#8594;</i></span>
-            <span class="sv-panel__cta">Why come to us?<i class="sv-panel__cam"></i></span>
+            <span class="sv-panel__cta">Leave us a review<i>★</i></span>
             <span class="sv-panel__by">stat<span class="sv-logo__i">ı<i></i></span>va</span>
           </div>
           <span class="sv-panel__bar"><i></i></span>
@@ -326,209 +351,72 @@
     </div></div>
   </section>
 
-  <section class="section" id="widget" aria-labelledby="widget-h">
+  <section class="section" id="trust" data-moment="letters-assemble" aria-labelledby="trust-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5"><h2 id="widget-h">Every video and every button, in one place</h2></div>
-        <div class="span-6 start-7">
-          <p>Upload the video you shot on your phone, choose the pages it shows on, write the buttons and say where each one goes. Stativa gives you the snippet. <a class="link" href="#pricing">See what it costs</a></p>
-        </div>
-      </div>
-      <div class="ui app fill" role="img" aria-label="The Stativa editor: the shop's videos on the left, the open video's settings on the right" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="Draft" data-work="Publishing" data-done="Live">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">Northgate Barbers <i>/</i> <b>Videos</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h8v7h-8z"/><path d="m10.5 7.5 3-2v5l-3-2z"/></svg>Videos<em>9</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m8 2 1.8 3.8 4.2.6-3 3 .7 4.2L8 11.6 4.3 13.6l.7-4.2-3-3 4.2-.6z"/></svg>Reviews<em>31</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 3.5h11v9h-11z"/><path d="M5 12.5v-3h3v3"/></svg>Widget</span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg>Settings</span>
-                <span class="ui-win__label">Pages</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Home</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Prices</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Who</span><span>Video</span><span>Status</span><span>Changed</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">MW</span><span class="ui-win__who">Marc Whelan</span><span class="ui-win__sub">Home page &middot; 0:41 &middot; 2 buttons</span><span class="ui-win__st" data-st>Draft</span><span class="ui-win__age">2m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">MW</span><span class="ui-win__who">Marc Whelan</span><span class="ui-win__sub">Prices page &middot; 0:28 &middot; 1 button</span><span class="ui-win__st" data-st>Draft</span><span class="ui-win__age">14m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">SO</span><span class="ui-win__who">Sadie Okonjo</span><span class="ui-win__sub">Beard trims &middot; 0:35 &middot; 2 buttons</span><span class="ui-win__st" data-st>Draft</span><span class="ui-win__age">1h</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">MW</span><span class="ui-win__who">Marc Whelan</span><span class="ui-win__sub">Contact page &middot; 0:22 &middot; no buttons yet</span><span class="ui-win__st is-you" data-st>Needs a button</span><span class="ui-win__age">3h</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">SO</span><span class="ui-win__who">Sadie Okonjo</span><span class="ui-win__sub">Student cuts &middot; 0:19 &middot; 1 button</span><span class="ui-win__st is-done" data-st>Live</span><span class="ui-win__age">2d</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">MW</span><span class="ui-win__who">Marc Whelan</span><span class="ui-win__sub">Wedding shaves &middot; 0:44 &middot; 2 buttons</span><span class="ui-win__st is-done" data-st>Live</span><span class="ui-win__age">6d</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">SO</span><span class="ui-win__who">Sadie Okonjo</span><span class="ui-win__sub">Gift cards &middot; 0:16 &middot; 1 button</span><span class="ui-win__st is-done" data-st>Live</span><span class="ui-win__age">9d</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">MW</span><span class="ui-win__who">Marc Whelan</span><span class="ui-win__sub">Opening hours &middot; 0:12 &middot; 1 button</span><span class="ui-win__st is-done" data-st>Live</span><span class="ui-win__age">12d</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">SO</span><span class="ui-win__who">Sadie Okonjo</span><span class="ui-win__sub">Where to park &middot; 0:24 &middot; 1 button</span><span class="ui-win__st is-done" data-st>Live</span><span class="ui-win__age">21d</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
-          <div class="ui ui-panel ui-toggles" data-ui="toggles">
-            <div class="ui-head">
-              <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11z"/><path d="M5 12.5v-3h3v3"/></svg>
-              <div class="ui-title">Home page &middot; 0:41</div>
-              <span class="ui-spacer"></span>
-              <div class="ui-meta" data-tg-count>4 of 6 on</div>
-            </div>
-            <ul class="ui-toggles__list">
-              <li class="ui-tg">
-                <span class="ui-tg__text"><span class="ui-tg__label">Show on the home page</span><span class="ui-tg__sub">Bottom right, 24 px from the edge</span></span>
-                <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Show on the home page"><i></i></button>
-              </li>
-              <li class="ui-tg">
-                <span class="ui-tg__text"><span class="ui-tg__label">Button: Book a cut</span><span class="ui-tg__sub">Opens the booking page</span></span>
-                <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Button: Book a cut"><i></i></button>
-              </li>
-              <li class="ui-tg">
-                <span class="ui-tg__text"><span class="ui-tg__label">Button: Call the shop</span><span class="ui-tg__sub">Dials the number on a phone</span></span>
-                <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Button: Call the shop"><i></i></button>
-              </li>
-              <li class="ui-tg">
-                <span class="ui-tg__text"><span class="ui-tg__label">Button: Ask a question</span><span class="ui-tg__sub">Opens WhatsApp</span></span>
-                <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Button: Ask a question"><i></i></button>
-              </li>
-              <li class="ui-tg">
-                <span class="ui-tg__text"><span class="ui-tg__label">Play with sound on</span><span class="ui-tg__sub">Only when a visitor taps it</span></span>
-                <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Play with sound on"><i></i></button>
-              </li>
-              <li class="ui-tg">
-                <span class="ui-tg__text"><span class="ui-tg__label">Ask for a review at the end</span><span class="ui-tg__sub">After the video has played out</span></span>
-                <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Ask for a review at the end"><i></i></button>
-              </li>
-            </ul>
-          </div>
-        </div>
+      <h2 id="trust-h" class="mo-la__type">Build trust and credibility with your customers through personalized videos</h2>
+      <p class="mo-la__sub">Customers don't just want to know what you sell. They want to know if they can trust you.</p>
+      <div class="sv-trade">
+        <p class="t-label">Made for local businesses</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Plumbers</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Real estate</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M14.5 9.5 20 4M8.1 15.9 12 12"/></svg>Barbershops</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Retail stores</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Restaurants</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="section" id="code" data-moment="letters-assemble" aria-labelledby="code-h">
+  <section class="section" id="how" style="--hm: 2" aria-labelledby="how-h">
     <div class="wrap">
-      <h2 id="code-h" class="mo-la__type">One widget, one line</h2>
-      <p class="mo-la__sub">Paste the snippet into WordPress, Shopify, Squarespace, Framer or hand-written HTML. Nothing to install.</p>
-      <ol class="rows sv-steps">
-        <li><span class="rows__name">Record the video</span><p>On your phone, where you work, 20 to 60 seconds long.</p></li>
-        <li><span class="rows__name">Set the buttons</span><p>Write the label on each one and say where it goes.</p></li>
-        <li><span class="rows__name">Paste the snippet</span><p>Once, at the end of the page. The widget is live.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section g2" id="features" aria-labelledby="features-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="features-h">What sits on your page. <span class="muted">A video, your buttons, your reviews.</span></h2>
-        </div>
-        <div class="grid">
-          <article class="card card--row card--open span-6">
-            <h3>The widget takes your colours</h3>
-            <p>Set the bubble's colour, size and corner radius so it reads as part of the site rather than a tool bolted to it.</p>
-            <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:48px;--ay-sm:24px" data-ui-loop>
-                <div class="ui ui-panel ui-slider" data-ui="slider">
-                  <div class="ui-slider__head">
-                    <span class="ui-slider__ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="4" cy="4" r="1.1"/><circle cx="8" cy="4" r="1.1"/><circle cx="12" cy="4" r="1.1"/><circle cx="4" cy="8" r="1.1"/><circle cx="8" cy="8" r="1.1"/><circle cx="12" cy="8" r="1.1"/><circle cx="4" cy="12" r="1.1"/><circle cx="8" cy="12" r="1.1"/><circle cx="12" cy="12" r="1.1"/></svg></span>
-                    <span class="ui-slider__name"><span class="ui-title">Bubble</span><span class="ui-meta">Home page</span></span>
-                    <span class="ui-spacer"></span>
-                    <span class="ui-slider__reset">Reset</span>
-                  </div>
-                  <div class="ui-slider__row">
-                    <div class="ui-slider__top"><span>Bubble size</span><output data-slider-val>72 px</output></div>
-                    <div class="ui-slider__track" data-slider-track style="--v:0.46"><i class="ui-slider__fill"></i><i class="ui-slider__thumb"></i></div>
-                  </div>
-                  <div class="ui-slider__row">
-                    <div class="ui-slider__top"><span>Corner radius</span><output>14 px</output></div>
-                    <div class="ui-slider__track" style="--v:0.34"><i class="ui-slider__fill"></i><i class="ui-slider__thumb"></i></div>
-                  </div>
-                  <div class="ui-slider__seg" role="group" aria-label="Theme">
-                    <span>Light</span><span class="is-on">Dark</span><span>Auto</span>
-                  </div>
-                </div>
-              </div></div>
-            </div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3>What visitors do with the widget</h3>
-            <p>Every button press lands in your account, with the page it came from and how far the video had run.</p>
-            <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:calc(100% - 180px);--ay-sm:calc(100% - 150px)">
-                <div class="ui ui-notify" data-ui="notify">
-                  <ul class="ui-notify__list" data-notify-list>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3.5 3.5h9v9h-9z"/><path d="m6 10.5 4-2.5-4-2.5z"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Book a cut tapped<time>now</time></span><span class="ui-note__body">Home page, 31 seconds into the video</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 3.5c0 5 4.5 9.5 9.5 9.5v-2.5l-2.5-1-1.5 1.5a9 9 0 0 1-3.5-3.5L6.5 6 5.5 3.5z"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Call the shop tapped<time>18m</time></span><span class="ui-note__body">Prices page, on a phone</span></span></li>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Video watched to the end<time>42m</time></span><span class="ui-note__body">Wedding shaves, 0:44 long</span></span></li>
-                  </ul>
-                </div>
-              </div></div>
-            </div>
-          </article>
-        </div>
+      <div class="section-head">
+        <h2 id="how-h">How the widget works in three steps</h2>
       </div>
       <div class="grid">
-        <article class="card card--row card--open span-6">
-          <h3>The widget runs on your builder</h3>
-          <p>The snippet is plain HTML, so it works wherever you can edit a page.</p>
-          <div class="panel">
-            <div class="stage stage--fade-br"><div class="at-corner fit" style="--fit-max:380px;--ax:28px;--ay:32px;--ay-sm:24px">
-              <div class="ui ui-panel ui-apps" data-ui="integrations">
-                <div class="ui-head">
-                  <div class="ui-title">Where the snippet runs</div>
-                  <span class="ui-spacer"></span>
-                  <div class="ui-meta" data-apps-count>4 checked</div>
-                </div>
-                <ul class="ui-apps__list">
-                  <li class="ui-app is-on">
-                    <span class="ui-logo ui-logo--sm"><img data-icon="wordpress" src="assets/icons/wordpress.svg" alt=""></span>
-                    <span class="ui-app__text"><span class="ui-app__name">WordPress</span><span class="ui-app__sub">Paste it into the footer block</span></span>
-                    <span class="ui-app__state"><span class="ui-chip ui-app__on">Works</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Check</span></button></span>
-                  </li>
-                  <li class="ui-app is-on">
-                    <span class="ui-logo ui-logo--sm"><img data-icon="shopify" src="assets/icons/shopify.svg" alt=""></span>
-                    <span class="ui-app__text"><span class="ui-app__name">Shopify</span><span class="ui-app__sub">Theme code, before the body ends</span></span>
-                    <span class="ui-app__state"><span class="ui-chip ui-app__on">Works</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Check</span></button></span>
-                  </li>
-                  <li class="ui-app" data-apps-target>
-                    <span class="ui-logo ui-logo--sm"><img data-icon="squarespace" src="assets/icons/squarespace.svg" alt=""></span>
-                    <span class="ui-app__text"><span class="ui-app__name">Squarespace</span><span class="ui-app__sub">Code injection, site footer</span></span>
-                    <span class="ui-app__state"><span class="ui-chip ui-app__on">Works</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Check</span></button></span>
-                  </li>
-                  <li class="ui-app is-on">
-                    <span class="ui-logo ui-logo--sm"><img data-icon="framer" src="assets/icons/framer.svg" alt=""></span>
-                    <span class="ui-app__text"><span class="ui-app__name">Framer</span><span class="ui-app__sub">Custom code, end of body</span></span>
-                    <span class="ui-app__state"><span class="ui-chip ui-app__on">Works</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Check</span></button></span>
-                  </li>
-                </ul>
+        <article class="card card--open span-4">
+          <div class="sv-vis" role="img" aria-label="A finished video uploaded: its first frame, its name and length, and a full green bar">
+            <div class="sv-up" aria-hidden="true">
+              <div class="sv-up__row">
+                <img class="sv-up__thumb" src="assets/client/demo-1.jpg" alt="" width="46" height="62" loading="lazy" decoding="async">
+                <div><p class="sv-up__name">marc-intro.mp4</p><p class="sv-up__meta">0:41 · 18 MB</p></div>
               </div>
-            </div></div>
+              <div class="sv-up__bar"><i></i></div>
+              <p class="sv-up__done">Uploaded</p>
+            </div>
           </div>
+          <span class="sv-step__n">1</span>
+          <h3>Upload your video</h3>
+          <p>Film it on your phone, where you work, and upload it.</p>
         </article>
-        <article class="card card--row card--open span-6">
-          <h3>Keeps the videos customers send</h3>
-          <p>A customer can record a testimonial on their own phone. You choose which of them go on the page.</p>
-          <div class="panel">
-            <div class="stage stage--fade-br"><div class="at-corner wide" style="--w:620px;--ax:28px;--ay:32px;--ay-sm:24px">
-              <div class="ui ui-files" data-ui="files" data-reading="Checking {n} of {total}">
-                <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>9 videos kept</span></div>
-                <ul class="ui-files__grid">
-                  <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h12.5v12.5H3.75z"/><path d="m16.25 12 4-2.75v5.5z"/></svg></span><span class="ui-file__name">Ruth, fade and beard</span><span class="ui-file__kind">0:38</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h12.5v12.5H3.75z"/><path d="m16.25 12 4-2.75v5.5z"/></svg></span><span class="ui-file__name">Danny, wedding shave</span><span class="ui-file__kind">0:52</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h12.5v12.5H3.75z"/><path d="m16.25 12 4-2.75v5.5z"/></svg></span><span class="ui-file__name">Jamie, student cut</span><span class="ui-file__kind">0:21</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h12.5v12.5H3.75z"/><path d="m16.25 12 4-2.75v5.5z"/></svg></span><span class="ui-file__name">Tomasz, beard trim</span><span class="ui-file__kind">0:30</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h12.5v12.5H3.75z"/><path d="m16.25 12 4-2.75v5.5z"/></svg></span><span class="ui-file__name">Ade, hot towel shave</span><span class="ui-file__kind">0:44</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h12.5v12.5H3.75z"/><path d="m16.25 12 4-2.75v5.5z"/></svg></span><span class="ui-file__name">Hana, gift card</span><span class="ui-file__kind">0:17</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                </ul>
-              </div>
-            </div></div>
+        <article class="card card--open span-4">
+          <div class="sv-vis" role="img" aria-label="Four colour swatches with the green one chosen, and a green button reading Book a cut">
+            <div class="sv-cus" aria-hidden="true">
+              <p class="sv-cus__label">Your colour</p>
+              <div class="sv-cus__sw"><i></i><i></i><i></i><i></i></div>
+              <p class="sv-cus__label">Your button</p>
+              <span class="sv-cus__btn">Book a cut</span>
+            </div>
           </div>
+          <span class="sv-step__n">2</span>
+          <h3>Customise the widget with your colours and a CTA</h3>
+          <p>Match your brand, then add the button you want people to press.</p>
+        </article>
+        <article class="card card--open span-4">
+          <div class="sv-vis" role="img" aria-label="A QR code above the Google, Trustpilot and Facebook marks">
+            <div class="sv-gen" aria-hidden="true">
+              <span class="sv-gen__qr"></span>
+              <div class="sv-gen__logos">
+                <img data-icon="google-icon" src="assets/icons/google-icon.svg" alt="" width="22" height="22" loading="lazy" decoding="async">
+                <img data-icon="trustpilot" src="assets/icons/trustpilot.svg" alt="" width="22" height="22" loading="lazy" decoding="async">
+                <img data-icon="facebook" src="assets/icons/facebook.svg" alt="" width="22" height="22" loading="lazy" decoding="async">
+              </div>
+              <p class="sv-gen__label">Your review link and QR code</p>
+            </div>
+          </div>
+          <span class="sv-step__n">3</span>
+          <h3>We generate your widget code, review link and QR code</h3>
+          <p>One line goes on your website. For reviews you also get a custom link and a QR code.</p>
         </article>
       </div>
     </div>
@@ -542,10 +430,10 @@
       <div class="grid grid--top">
         <div class="span-4 stack-4">
           <ul class="rows">
-            <li><span class="rows__name">The widget on one website</span><p>Every page of it, as many videos as you record.</p></li>
-            <li><span class="rows__name">Your own review link and QR code</span><p>Trustpilot, Google and Facebook behind one link.</p></li>
-            <li><span class="rows__name">Video testimonials</span><p>Collected, stored and ready to put on the page.</p></li>
-            <li><span class="rows__name">Your colours and your buttons</span><p>Changed whenever you like, without touching the code.</p></li>
+            <li><span class="rows__name">The widget on your website</span><p>Your video and your buttons, on the pages you choose.</p></li>
+            <li><span class="rows__name">Your personalised review link and QR code</span><p>Google, Trustpilot and Facebook behind one link.</p></li>
+            <li><span class="rows__name">Video testimonials</span><p>Customers record them on their phone. You keep them and show them.</p></li>
+            <li><span class="rows__name">A review collection on your site</span><p>The best reviews, shown where visitors decide.</p></li>
           </ul>
           <div class="sv-runs">
             <p class="t-label">Runs on</p>
@@ -557,7 +445,6 @@
               <img data-icon="wix" src="assets/icons/wix.svg" alt="Wix" width="30" height="30" loading="lazy" decoding="async">
             </div>
           </div>
-          <p><a class="link" href="#questions">Read the questions</a></p>
         </div>
         <div class="card card--plan span-4 start-5">
           <h3>Monthly</h3>
@@ -580,74 +467,13 @@
     </div>
   </section>
 
-  <section class="section ground-inverse" id="reviews" aria-labelledby="reviews-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 stack-4">
-          <h2 id="reviews-h">Your review link and your QR code</h2>
-          <p>Text your link after the job, or print the QR code and leave it by the till. The customer picks Google, Trustpilot or Facebook, or records a video on their phone instead, and that video can go in the widget beside yours. The same page carries your booking link and your number, so it is the one link for your bio as well.</p>
-        </div>
-        <div class="span-6 start-7 frame frame--fill" role="img" aria-label="The review request a customer opens: the shop's name, a line asking for a review, and rows for Trustpilot, Google and Facebook">
-          <div class="rv-card" aria-hidden="true">
-            <p class="rv-card__who">Northgate Barbers</p>
-            <p class="rv-card__ask">Could you take a moment to leave us a review?</p>
-            <ul class="rv-list">
-              <li><img data-icon="trustpilot" src="assets/icons/trustpilot.svg" alt=""><span>Trustpilot</span></li>
-              <li><img data-icon="google-icon" src="assets/icons/google-icon.svg" alt=""><span>Google</span></li>
-              <li><img data-icon="facebook" src="assets/icons/facebook.svg" alt=""><span>Facebook</span></li>
-            </ul>
-            <p class="rv-card__label">Your links</p>
-            <ul class="rv-list rv-list--links">
-              <li><span>Book a chair</span></li>
-              <li><span>Call the shop</span></li>
-            </ul>
-            <div class="rv-card__foot"><span class="rv-card__qr"></span>The same page sits behind the QR code by the till.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="questions" aria-labelledby="questions-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 stack-4">
-          <h2 id="questions-h">Questions</h2>
-          <p>What owners ask before the first week is up.</p>
-          <p><a class="link" href="#contact">Email us</a></p>
-          <div class="ui ui-panel ui-code" data-ui="code" role="img" aria-label="A page's HTML in an editor, with the Stativa script line before the closing body tag highlighted">
-            <div class="ui-code__tabs">
-              <span class="ui-code__tab is-on"><i class="ui-code__lang">HTM</i>index.html</span>
-              <span class="ui-code__tab"><i class="ui-code__lang">PHP</i>footer.php</span>
-              <span class="ui-spacer"></span>
-              <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>1 line</span>
-            </div>
-            <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="34">  &lt;/<span class="k">main</span>&gt;</span>
-<span class="ui-code__ln" data-n="35">  &lt;<span class="k">footer</span>&gt;&#8230;&lt;/<span class="k">footer</span>&gt;</span>
-<span class="ui-code__ln" data-n="36"> </span>
-<span class="ui-code__ln" data-n="37">  <span class="c">&lt;!-- Stativa: paste once --&gt;</span></span>
-<span class="ui-code__ln is-mark" data-n="38">  &lt;<span class="k">script</span> <span class="f">src</span>=<span class="n">"nb7f2.js"</span>&gt;&lt;/<span class="k">script</span>&gt;</span>
-<span class="ui-code__ln" data-n="39">&lt;/<span class="k">body</span>&gt;</span></code></pre>
-            <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>One line, before the body ends.</span></div>
-          </div>
-        </div>
-        <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Does the video have to be me?</h3><p>Yes. The video is you, or someone who works with you. Stativa does not film it and does not make one for you.</p></div>
-          <div class="faq__item"><h3>Does the widget work outside WordPress?</h3><p>Yes. The snippet is one line of HTML, so it runs anywhere you can edit a page.</p></div>
-          <div class="faq__item"><h3>How long should the video be?</h3><p>Between 20 and 60 seconds. Say who you are, what you do and what the visitor should do next.</p></div>
-          <div class="faq__item"><h3>Can I change the video later?</h3><p>Yes. Upload a new one and the widget updates. The snippet on your site stays as it is.</p></div>
-          <div class="faq__item"><h3>Can I cancel the plan?</h3><p>Yes. Cancel in Settings and you are not billed again. A yearly plan runs to its end.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <nav class="actionbar" aria-label="Quick actions">
   <a class="btn btn--primary" href="#pricing">Start your free trial</a>
 </nav>
 
-<button class="sv-bubble" type="button" id="sv-open" aria-label="Open the Stativa panel and watch what it does">
+<button class="sv-bubble" type="button" id="sv-open" hidden aria-label="Open the Stativa panel and watch what it does">
   <img src="assets/client/demo-1.jpg" alt="" width="60" height="60" loading="lazy" decoding="async">
   <span class="sv-bubble__play" aria-hidden="true"></span>
 </button>
@@ -663,14 +489,12 @@
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-4 stack-4">
+        <div class="span-6 stack-4">
           <a class="nav__logo sv-logo" href="#top" aria-label="Stativa"><span aria-hidden="true">stat<span class="sv-logo__i">ı<i></i></span>va</span></a>
           <p class="footer__lede">A video widget and a review link for businesses that people choose in person.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Widget</h3><ul><li><a href="#widget">The editor</a></li><li><a href="#code">The snippet</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Features</h3><ul><li><a href="#features">What it does</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Pricing</h3><ul><li><a href="#pricing">Monthly and yearly</a></li><li><a href="#questions">Questions</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Product</h3><ul><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Company</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Stativa &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a></span>

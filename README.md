@@ -7,7 +7,7 @@ plus a review link and QR code that collects reviews across Trustpilot, Google a
 
 ```
 index.html        the landing page (the authored source)
-assets/panel.js   the live panel: the bubble bottom-right opens Stativa's own widget
+assets/panel.js   the live panel: Stativa's own widget, open small bottom-left, full screen on tap
 assets/client/    the two stand-in video clips the panel plays
 privacy.html      privacy page
 terms.html        terms page

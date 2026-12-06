@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Terms: using Stativa on your website</title>
-<meta name="description" content="What a business agrees to when it runs the Stativa widget and review link, and what Stativa agrees to in return.">
+<title>Terms of Service: using Stativa</title>
+<meta name="description" content="The terms that apply when a business uses the Stativa widget, review link and QR code: the trial, billing, your content, acceptable use, reviews, data and liability.">
+<link rel="canonical" href="https://stativa.website/terms.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,37 +22,108 @@
   --font-text: "Funnel Sans", system-ui, sans-serif;
   --display-weight: 400; --display-tracking: -0.03em; --display-tracking-xl: -0.04em;
 }
-.doc { max-width: 62ch; padding: 96px 0 120px; }
-.doc h1 { margin: 0 0 var(--s-6); }
+.doc { max-width: 70ch; padding: 80px 0 120px; }
+.doc h1 { margin: 0 0 var(--s-3); }
+.doc .doc__meta { color: var(--muted); margin: 0 0 var(--s-6); }
 .doc h2 { font-size: var(--t-h3); margin: var(--s-8) 0 var(--s-3); }
-.doc p { margin: 0 0 var(--s-4); }
+.doc h3 { font-size: var(--t-body); font-weight: 600; margin: var(--s-5) 0 var(--s-2); }
+.doc p, .doc li { margin: 0 0 var(--s-3); line-height: 1.6; }
+.doc ul { list-style: disc; padding-left: 1.25em; margin: 0 0 var(--s-4); }
+.doc a { text-decoration: underline; text-underline-offset: 3px; }
+.doc .doc__toc { margin: 0 0 var(--s-7); padding: var(--s-4) var(--s-5); background: var(--surface); border-radius: var(--r-lg); }
+.doc .doc__toc ol { margin: 0; padding-left: 1.25em; columns: 2; column-gap: var(--s-6); }
+.doc .doc__toc li { margin: 0 0 6px; break-inside: avoid; }
+.doc table { width: 100%; border-collapse: collapse; margin: 0 0 var(--s-5); font-size: var(--t-small); }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid rgb(11 13 12 / .12); }
+.doc th { font-weight: 600; }
+@media (max-width: 639px) { .doc { padding: 56px 0 80px; } .doc .doc__toc ol { columns: 1; } }
 </style>
 </head>
 <body>
 <main id="top">
   <div class="wrap doc">
-    <p><a class="link" href="index.html">Stativa</a></p>
-    <h1>Terms</h1>
-    <p>These terms cover an account on Stativa, the widget it puts on a website and the review link it issues.</p>
-
-    <h2>The trial and the price</h2>
-    <p>A new account runs free for one week. After that it is $25 a month, or $17 a month billed once a year as $204. Prices are in US dollars and exclude any tax charged where the business is.</p>
-
-    <h2>Cancelling</h2>
-    <p>Cancel in Settings at any time. A monthly account is not billed again. A yearly account runs to the end of the year already paid for and is not billed again after that. There are no refunds for part of a period.</p>
-
-    <h2>The video and what is in it</h2>
-    <p>Videos uploaded to an account stay the account holder's. Stativa stores them and serves them to the website the account names, and does nothing else with them. The account holder is responsible for having the right to publish what is in a video, including the voice and face of anyone who appears in it.</p>
-    <p>An account that uses the widget or a review link to mislead, to impersonate another business, or to publish a video of someone who did not agree to it, may be closed.</p>
-
-    <h2>Reviews</h2>
-    <p>A review link sends a customer to Trustpilot, Google or Facebook. Those sites set their own rules about who may ask for a review and how. The account holder follows them. Stativa does not write, edit or buy reviews.</p>
-
-    <h2>What Stativa does not promise</h2>
-    <p>The widget is served over the internet and can be interrupted. Stativa does not promise a particular number of calls, bookings or reviews, and does not promise that a third-party site will keep a review it is sent.</p>
-
-    <h2>Changes</h2>
-    <p>If these terms change in a way that matters, account holders are told by email before the change takes effect.</p>
+    <p><a class="link" href="index.html">&larr; Stativa</a></p>
+    <h1>Terms of Service</h1>
+    <p class="doc__meta">Last updated 6 December 2026</p>
+    <p>These are the rules for using Stativa. We have kept them in plain English and put the parts that matter most (the trial, the price, cancelling, and what you may and may not do with reviews and video) first.</p>
+    <nav class="doc__toc" aria-label="On this page"><ol>
+      <li><a href="#who-these-terms-are-between">Who these terms are between</a></li>
+      <li><a href="#your-account">Your account</a></li>
+      <li><a href="#free-trial-price-and-billing">Free trial, price and billing</a></li>
+      <li><a href="#cancelling-and-refunds">Cancelling and refunds</a></li>
+      <li><a href="#your-content-and-what-you-let-us-do-with-it">Your content and what you let us do with it</a></li>
+      <li><a href="#people-who-appear-in-a-video">People who appear in a video</a></li>
+      <li><a href="#acceptable-use">Acceptable use</a></li>
+      <li><a href="#reviews-and-testimonials">Reviews and testimonials</a></li>
+      <li><a href="#third-party-services-and-your-website">Third-party services and your website</a></li>
+      <li><a href="#data-processing">Data processing</a></li>
+      <li><a href="#our-rights">Our rights</a></li>
+      <li><a href="#availability-and-changes-to-the-service">Availability and changes to the service</a></li>
+      <li><a href="#suspension-and-ending">Suspension and ending</a></li>
+      <li><a href="#no-warranties">No warranties</a></li>
+      <li><a href="#limit-of-our-liability">Limit of our liability</a></li>
+      <li><a href="#if-someone-makes-a-claim-because-of-what-you-did">If someone makes a claim because of what you did</a></li>
+      <li><a href="#changes-to-these-terms">Changes to these terms</a></li>
+      <li><a href="#governing-law-and-disputes">Governing law and disputes</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol></nav>
+    <h2 id="who-these-terms-are-between">Who these terms are between</h2>
+    <p>These terms form a contract between you and Stativa ("Stativa", "we", "us"). You accept them by creating an account, starting a trial or using the service. If you accept them for a business, you confirm that you can bind that business, and "you" means the business.</p>
+    <p>"The service" means the Stativa website, app, widget, review links, QR codes and everything we provide with them. Our <a href="privacy.html">Privacy Policy</a> explains how we handle personal data.</p>
+    <h2 id="your-account">Your account</h2>
+    <p>You must be at least 18 and able to enter a contract. Give accurate details and keep them current. You are responsible for your password and for what happens under your account, so tell us at once if you think someone else has got in. One account is for one business. Do not share it, and do not resell or sub-license the service without our written agreement.</p>
+    <h2 id="free-trial-price-and-billing">Free trial, price and billing</h2>
+    <ul>
+      <li><strong>Trial.</strong> A new account has one week free. You may be asked for payment details to start it. If you do not cancel before the trial ends, your chosen plan starts and we charge you.</li>
+      <li><strong>Plans.</strong> At the date above the monthly plan is $25 a month, and the yearly plan is $17 a month billed once a year as $204. Prices are in US dollars and exclude any sales tax, VAT or similar tax, which we add where the law requires.</li>
+      <li><strong>Renewal.</strong> Plans renew automatically for the same period until you cancel. We charge the payment method on file at the start of each period.</li>
+      <li><strong>Price changes.</strong> We may change prices for a future period. We will email you at least 30 days before the change reaches you, and you may cancel before it does. A promotional price lasts for the period we state when you buy.</li>
+      <li><strong>Failed payments.</strong> If a payment fails we may retry it, and we may suspend the service until it succeeds.</li>
+    </ul>
+    <h2 id="cancelling-and-refunds">Cancelling and refunds</h2>
+    <p>Cancel at any time in the account settings, or by writing to us. A monthly plan stops at the end of the month already paid for. A yearly plan runs to the end of the year already paid for and does not renew. Cancelling during the free trial means you are not charged.</p>
+    <p>Fees already paid are not refunded for a part of a period, except where the law gives you a right to a refund or we say otherwise in writing. If you are a consumer in a country with a statutory withdrawal right, that right is not affected, and you agree that during the trial you may start using the service immediately.</p>
+    <h2 id="your-content-and-what-you-let-us-do-with-it">Your content and what you let us do with it</h2>
+    <p>You keep ownership of everything you upload or create in the service, including videos, text, logos and settings ("your content"). You give us a worldwide, non-exclusive licence, for as long as your account is open, to host, store, copy, transcode, display and deliver your content, and only for the purpose of providing the service to you and showing it where you choose. We do not use your videos to train models, and we do not show them to anyone you have not chosen.</p>
+    <p>You are responsible for your content. You confirm that you own it or have every right and permission needed to use it, and that using it through Stativa does not break anyone's rights or any law.</p>
+    <h2 id="people-who-appear-in-a-video">People who appear in a video</h2>
+    <p>If a person appears or speaks in a video you upload, whether you, an employee or a customer, you must have that person's permission to publish their face, voice and name on your website and wherever else you use it, and to collect and store that recording. Get that permission in writing where you can. Do not publish a video of a child without a parent's or guardian's permission. We may remove a video that appears to have been made or published without someone's consent.</p>
+    <h2 id="acceptable-use">Acceptable use</h2>
+    <p>You must not use the service to:</p>
+    <ul>
+      <li>break any law, or infringe anyone's intellectual property, privacy or other rights;</li>
+      <li>mislead people, impersonate another person or business, or make claims about your business that you cannot support;</li>
+      <li>publish unlawful, hateful, harassing, sexually explicit or violent content, or content that exploits or endangers a child;</li>
+      <li>spread malware, probe or attack the service or other people's systems, or interfere with its operation, or work around its limits or security;</li>
+      <li>scrape, copy or reverse engineer the service, except where the law allows it regardless of this term;</li>
+      <li>send unsolicited bulk messages, or use review links against the rules of the platform they lead to.</li>
+    </ul>
+    <h2 id="reviews-and-testimonials">Reviews and testimonials</h2>
+    <p>Review links and QR codes must be used honestly. In particular you must not write, buy, trade or offer rewards for reviews that are not genuine, post reviews on behalf of people who have not written them, edit a review's meaning, or show only favourable reviews while presenting them as a full picture. You must not invite only your happiest customers to review you ("review gating") where Google, Trustpilot, Facebook or the law forbid it.</p>
+    <p>Google, Trustpilot and Facebook set their own rules and can remove reviews or restrict accounts. Following them is your responsibility. Advertising and consumer-protection laws, including the US Federal Trade Commission's rules on reviews and testimonials and the UK's rules on fake reviews, apply to what you publish. We do not write, edit or buy reviews, and we do not control what those platforms do with them.</p>
+    <h2 id="third-party-services-and-your-website">Third-party services and your website</h2>
+    <p>The widget is loaded on your website through a line of code that we provide. You are responsible for your website, for having the right to add the widget to it, and for telling your own visitors what you need to tell them about it. The service can link to, or work with, services we do not run, such as your website builder and the review platforms. We are not responsible for them, and their terms apply to your use of them.</p>
+    <h2 id="data-processing">Data processing</h2>
+    <p>When the widget or a review link handles personal data about your visitors or reviewers, you are the controller and we are your processor. We will handle that data only to provide the service and on your instructions, which these terms and your use of the service are. We will keep it confidential, secure it as described in the Privacy Policy, help you answer people who use their data rights, tell you without undue delay if we learn of a breach affecting it, use only the providers listed in the Privacy Policy and bind them to equivalent terms, and delete or return it when you close your account. Where the law requires a separate data processing agreement, write to us and we will sign one.</p>
+    <h2 id="our-rights">Our rights</h2>
+    <p>The service, including its software, design, name and logo, belongs to Stativa and its licensors. These terms give you a limited, personal, non-transferable right to use it while you are a customer, and nothing else. If you send us ideas or feedback, we may use them without obligation to you.</p>
+    <h2 id="availability-and-changes-to-the-service">Availability and changes to the service</h2>
+    <p>We work to keep the service running, but it is delivered over the internet and may be interrupted for maintenance, faults or reasons outside our control. We do not promise any level of uptime, and we may change, add or remove features. If we remove something that matters to your plan, we will tell you and you may cancel.</p>
+    <h2 id="suspension-and-ending">Suspension and ending</h2>
+    <p>We may suspend or close an account at once if you break these terms, if we reasonably believe it is being used unlawfully or in a way that harms others, or if a payment is overdue. Where it is reasonable and safe to, we will tell you first and give you a chance to put it right. You may close your account at any time. When an account closes, the widget stops loading and we delete your content as described in the Privacy Policy. Before that happens you can ask us for a copy of your videos. Sections that by their nature should continue (including content, liability, indemnity and governing law) will continue.</p>
+    <h2 id="no-warranties">No warranties</h2>
+    <p>The service is provided "as is" and "as available". As far as the law allows, we give no warranties of any kind, including that it will be uninterrupted or error-free, that it will fit your particular purpose, or that it will bring you any number of calls, bookings, sales or reviews. Results depend on your business, your video and your customers.</p>
+    <h2 id="limit-of-our-liability">Limit of our liability</h2>
+    <p>Nothing in these terms limits liability that cannot be limited by law, including for death or personal injury caused by negligence, for fraud, or for anything else the law does not allow us to exclude.</p>
+    <p>Subject to that, we are not liable for loss of profit, revenue, business, goodwill or data, or for any indirect or consequential loss, and our total liability to you for all claims arising from the service in any 12-month period is limited to the amount you paid us in that period, or $100 if you paid nothing.</p>
+    <h2 id="if-someone-makes-a-claim-because-of-what-you-did">If someone makes a claim because of what you did</h2>
+    <p>You will cover us against claims, losses and reasonable costs (including legal fees) brought by a third party because of your content, your use of the service in breach of these terms, or your breach of someone's rights, and we will tell you promptly of any claim and let you help to defend it where that is possible.</p>
+    <h2 id="changes-to-these-terms">Changes to these terms</h2>
+    <p>We may update these terms. If a change matters, we will email you at least 30 days before it takes effect. If you keep using the service after that, you accept the new terms. If you do not agree, you may cancel before the date.</p>
+    <h2 id="governing-law-and-disputes">Governing law and disputes</h2>
+    <p>These terms are governed by the laws of the country in which the Stativa operator is established, without regard to its conflict-of-laws rules, and the courts of that country have exclusive jurisdiction, except that a consumer keeps any right to bring a claim in the courts of the country where they live and to the mandatory protections of its law. Before starting a claim, please write to us and give us 30 days to try to resolve it.</p>
+    <h2 id="contact">Contact</h2>
+    <p>Questions about these terms: <a href="mailto:hello@stativa.website">hello@stativa.website</a>.</p>
   </div>
 </main>
 </body>
