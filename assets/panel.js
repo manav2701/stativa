@@ -9,12 +9,12 @@
 
 const STEPS = {
   start: {
-    src: 'assets/client/demo-1.mp4', poster: 'assets/client/demo-1.jpg',
-    h: 'Marc cuts hair on Northgate.',
-    p: 'Thirty years on the same street.',
+    src: 'assets/client/ugc.mp4', poster: 'assets/client/ugc.jpg',
+    h: 'Meet the person behind the business.',
+    p: 'A real face builds trust before the first call.',
   },
   reviews: {
-    src: 'assets/client/demo-2.mp4', poster: 'assets/client/demo-2.jpg',
+    src: 'assets/client/ugc.mp4', poster: 'assets/client/ugc.jpg',
   },
 };
 
@@ -105,7 +105,7 @@ function boot() {
       rev.append(Object.assign(el('i'), { textContent: '★' }));
       foot.append(go1, rev);
     } else {
-      const ask = el('p', 'sv-ask', 'Could you take a moment to leave Northgate Barbers a review?');
+      const ask = el('p', 'sv-ask', 'Could you take a moment to leave us a review?');
       ask.append(el('span', '', 'It really helps others find us.'));
       foot.append(ask);
       for (const r of REVIEWS) {
