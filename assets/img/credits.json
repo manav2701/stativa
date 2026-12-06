@@ -1,0 +1,35 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f116285951.webp",
+   "files": [
+    "photo-f116285951-500.webp",
+    "photo-f116285951-960.webp",
+    "photo-f116285951.webp"
+   ],
+   "id": "f116285951",
+   "alt": "Barber cutting hair with comb. Back view of man in barber shop",
+   "by": "Nenad Stojkovic",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Barber_cutting_hair_with_comb._Back_view_of_man_in_barber_shop.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f21375339.webp",
+   "files": [
+    "photo-f21375339-500.webp",
+    "photo-f21375339-960.webp",
+    "photo-f21375339.webp"
+   ],
+   "id": "f21375339",
+   "alt": "Paris - Carpenter workshop - 4944",
+   "by": "Jorge Royan",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Carpenter_workshop_-_4944.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

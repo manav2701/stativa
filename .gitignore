@@ -1,0 +1,8 @@
+.taste-skill/
+shots/
+findings.json
+findings.err
+.claude/
+node_modules/
+.DS_Store
+tiles/
