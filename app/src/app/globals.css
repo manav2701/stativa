@@ -14,7 +14,7 @@ p { margin: 0; } a { color: var(--green); }
 
 .logo { font: 700 26px/1 var(--display); letter-spacing: -.02em; text-decoration: none; color: var(--ink); }
 .logo i { position: relative; font-style: normal; }
-.logo i:after { content: ""; position: absolute; left: 50%; top: -.12em; width: .2em; height: .2em; margin-left: -.1em; border-radius: 50%; background: var(--green); }
+.logo i:after { content: ""; position: absolute; left: .125em; top: .26em; width: .155em; height: .155em; margin-left: -.0775em; border-radius: 50%; background: var(--green); }
 
 .auth { min-height: 100svh; display: grid; place-items: center; padding: 24px 16px; background: var(--surface); }
 .auth__box { width: 100%; max-width: 440px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: grid; gap: 18px; }
