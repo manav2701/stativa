@@ -358,7 +358,16 @@
   #how { --hm: 1; --h: 1; height: auto; min-height: 0; padding-block: 28px; }
   #how .sv-vis { display: none; }
   #how .section-head h2 { font-size: 26px; text-align: center; }
-  #how .card--open { padding-block: 10px; }
+  #how .wrap { padding-inline: 20px; }
+  #how .section-head { margin-bottom: 20px; }
+  #how .grid { gap: 0; row-gap: 0; }
+  #how .card--open { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-content: start; position: relative;
+    padding: 0 0 24px; margin: 0; min-height: 0; background: none; border: 0; box-shadow: none; }
+  #how .card--open:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 46px; bottom: 4px; width: 2px; border-radius: 2px; background: #bbf7d0; }
+  #how .sv-step__n { grid-row: 1 / span 2; grid-column: 1; align-self: start; width: 44px; height: 44px; border-radius: 50%; background: #15803d; color: #ffffff;
+    display: grid; place-items: center; font: 700 20px/1 var(--serif); }
+  #how .card--open h3 { grid-column: 2; margin: 2px 0 0; font: 700 19px/1.25 var(--serif); color: #0b0d0c; }
+  #how .card--open h3 + p { grid-column: 2; margin: 6px 0 0; font: 400 16px/1.5 var(--font-text); color: #4d4f4e; }
 }
 
 /* 3. the three steps: a picture of each, inside its card */
