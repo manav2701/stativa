@@ -21,4 +21,4 @@ Vercel project with root directory `app`, the same three environment variables, 
 
 ## Not built yet
 
-Billing, password reset, email sending, video testimonial recording.
+Billing, video testimonial recording.

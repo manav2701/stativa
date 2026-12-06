@@ -72,7 +72,13 @@
       '.h{font-weight:600;font-size:14px}.full .h{font-size:16px}.p{display:none;font-size:13px;color:rgba(255,255,255,.8)}.full .p{display:block}' +
       '.btns{display:none;gap:8px}.full .btns{display:grid}' +
       '.btn{display:flex;align-items:center;justify-content:space-between;gap:8px;height:44px;padding:0 14px;border-radius:12px;background:#26292a;color:#fff;font-weight:500;transition:transform .15s}' +
-      '.btn:hover{transform:translateY(-2px)}.btn.main{background:' + accent + ';color:' + accentInk + '}' +
+      '.btn,.round{-webkit-tap-highlight-color:transparent;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background-color .22s,opacity .22s}' +
+      '.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3)}.btn:active,.round:active{transform:scale(.96);box-shadow:none;transition-duration:.08s}' +
+      '.btn i{transition:transform .22s cubic-bezier(.2,.8,.2,1)}.btn:hover i{transform:translateX(3px)}' +
+      '.btn:focus-visible,.round:focus-visible,.bubble:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
+      '@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}' +
+      '.full .btns>*,.full .rev>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}.full .btns>:nth-child(2),.full .rev>:nth-child(2){animation-delay:.06s}.full .btns>:nth-child(3),.full .rev>:nth-child(3){animation-delay:.12s}.full .rev>:nth-child(4){animation-delay:.18s}' +
+      '.btn.main{background:' + accent + ';color:' + accentInk + '}' +
       '.rev{display:none;gap:8px}.rev.on{display:grid}.full .rev .btn{border-radius:99px;border:1.5px solid rgba(255,255,255,.8);background:rgba(9,11,10,.4)}' +
       '.ask{font-weight:500;font-size:15px}.step2 .h,.step2 .p,.step2 .btns{display:none}' +
       '.bar{position:absolute;z-index:3;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2)}.bar i{display:block;height:100%;width:0;background:' + accent + '}' +
@@ -81,7 +87,7 @@
       '[hidden]{display:none!important}' +
       '@media (max-width:639px){.panel{--w:150px;--h:266px;' + side + ':12px;bottom:12px}.bubble{' + side + ':12px;bottom:12px}' +
       '.panel.full{--w:100vw;--h:100vh;--h:100dvh;' + side + ':0;bottom:0;max-height:none;border-radius:0}.full .foot{padding:0 18px calc(18px + env(safe-area-inset-bottom))}.scrim{display:none}}' +
-      '@media (prefers-reduced-motion:reduce){.panel,.btn{transition:none}}' +
+      '@media (prefers-reduced-motion:reduce){.panel,.btn,.round,.btns>*,.rev>*{transition:none!important;animation:none!important}}' +
       '</style>' +
       '<div class="scrim"></div>' +
       '<button class="bubble" type="button" aria-label="Open the video" hidden><img alt="" ' + (cfg.poster ? 'src="' + encodeURI(cfg.poster) + '"' : '') + '><i></i></button>' +

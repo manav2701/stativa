@@ -8,6 +8,8 @@ import { createSession, destroySession } from '@/lib/session';
 import { requireUser } from '@/lib/dal';
 import { clientIp, recordAttempt, underLimit } from '@/lib/rate-limit';
 import { newReviewSlug, newWidgetKey } from '@/lib/ids';
+import { sendMail } from '@/lib/mail';
+import { createHash, randomBytes } from 'node:crypto';
 import { fieldErrors, loginSchema, reviewPageSchema, signupSchema, widgetSchema, type FieldErrors } from '@/lib/validation';
 
 export type FormState = { ok?: boolean; message?: string; errors?: FieldErrors; values?: Record<string, string> };
@@ -129,4 +131,56 @@ export async function saveReviewPage(_: FormState, fd: FormData): Promise<FormSt
     where user_id = ${user.id}`;
   revalidatePath('/dashboard/reviews');
   return { ok: true, message: 'Saved.' };
+}
+
+const tokenHash = (t: string) => createHash('sha256').update(t).digest('hex');
+
+/** Always answers the same way, so nobody can use this form to learn which emails have accounts. */
+export async function requestReset(_: FormState, fd: FormData): Promise<FormState> {
+  const email = str(fd, 'email').trim().toLowerCase();
+  const sent: FormState = { ok: true, message: 'If an account uses that email, a reset link is on its way. It works for one hour.', values: { email } };
+  if (!email || email.length > 254 || !email.includes('@')) return { errors: { email: 'Enter a valid email address' }, values: { email } };
+
+  const ip = await clientIp();
+  if (!(await underLimit(`reset:${ip}`, 5, 60)) || !(await underLimit(`reset:${email}`, 3, 60))) return sent;
+  await recordAttempt(`reset:${ip}`);
+  await recordAttempt(`reset:${email}`);
+
+  const rows = (await sql()`select id from users where lower(email) = ${email} limit 1`) as { id: string }[];
+  if (rows[0]) {
+    const token = randomBytes(32).toString('base64url');
+    await sql()`
+      insert into password_resets (user_id, token_hash, expires_at)
+      values (${rows[0].id}, ${tokenHash(token)}, now() + interval '1 hour')`;
+    const base = (process.env.NEXT_PUBLIC_APP_URL ?? '').replace(/\/$/, '');
+    await sendMail(email, 'Reset your Stativa password', [
+      'Someone asked to reset the password for this email.',
+      '',
+      'Choose a new one here (valid for one hour):',
+      `${base}/reset/${token}`,
+      '',
+      'If this was not you, ignore this email. Your password stays as it is.',
+    ].join('\n'));
+  }
+  return sent;
+}
+
+export async function resetPassword(_: FormState, fd: FormData): Promise<FormState> {
+  const token = str(fd, 'token');
+  const password = str(fd, 'password');
+  if (password.length < 10) return { errors: { password: 'Use at least 10 characters' } };
+  if (password.length > 200) return { errors: { password: 'That password is too long' } };
+
+  const rows = (await sql()`
+    select id, user_id from password_resets
+    where token_hash = ${tokenHash(token)} and used_at is null and expires_at > now() limit 1`) as { id: string; user_id: string }[];
+  const r = rows[0];
+  if (!r) return { message: 'This link has expired or was already used.' };
+
+  const hash = await hashPassword(password);
+  await sql()`update users set password_hash = ${hash} where id = ${r.user_id}`;
+  await sql()`update password_resets set used_at = now() where user_id = ${r.user_id} and used_at is null`;
+  // everyone signed in with the old password is signed out
+  await sql()`delete from sessions where user_id = ${r.user_id}`;
+  redirect('/login?reset=1');
 }

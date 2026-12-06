@@ -19,6 +19,7 @@ export function LoginForm() {
         <label htmlFor="password">Password</label>
         <input id="password" name="password" type="password" autoComplete="current-password" required />
         {e.password && <span className="err">{e.password}</span>}
+        <small><a href="/forgot">Forgot your password?</a></small>
       </div>
       <button className="btn" disabled={pending}>{pending ? 'Logging in…' : 'Log in'}</button>
     </form>
