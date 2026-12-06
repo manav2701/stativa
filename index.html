@@ -61,7 +61,7 @@
 .sv-logo { letter-spacing: -.035em; }
 .sv-logo__i { position: relative; }
 .sv-logo__i > i { position: absolute; left: 50%; top: -.17em; width: .21em; height: .21em;
-  margin-left: -.105em; border-radius: 50%; background: var(--accent); }
+  margin-left: -.105em; border-radius: 50%; background: #15803d; }
 
 /* 1a. the hero: the phone in front, the same site on a laptop behind it */
 .sv-browser { background: #ffffff; border: 1px solid rgb(11 13 12 / .10); border-radius: 14px;
@@ -169,6 +169,18 @@
   .sv-bubble { width: 56px; height: 56px; left: 14px; bottom: calc(var(--bar, 0px) + 14px); }
   .sv-panel--live { right: 12px; left: 12px; width: auto; height: min(78svh, 560px);
     bottom: calc(var(--bar, 0px) + 12px); }
+}
+
+/* 1b2. a section is at least its screens tall and grows past them on a short window or a zoomed page,
+   never a fixed height that lays its last rows over the next section (the kit's own rule for 640 to 1279px,
+   extended to wider screens) */
+@media (min-width: 1280px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+  }
+  :where(main > :is(section, .section):not(.hero, .section--hero), footer.closing) { display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap {
+    flex: 1 0 auto; height: auto; min-height: 0; }
 }
 
 /* 1c. the closing wordmark: a line box tall enough for the display face's ascent */
@@ -647,7 +659,7 @@
         <div><h2 id="close-h">Put your face on your website</h2><p class="t-lead">One week free. After that $17 a month, billed yearly.</p></div>
         <a class="btn btn--primary" href="#pricing">Start your free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <p class="close__word" aria-hidden="true">Stativa</p>
+      <p class="close__word sv-logo" aria-hidden="true">stat<span class="sv-logo__i">ı<i></i></span>va</p>
     </div>
     <div class="closing__links">
       <div class="grid">
