@@ -23,6 +23,12 @@
     var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
     return (0.299 * r + 0.587 * g + 0.114 * b) > 160 ? '#0b0d0c' : '#ffffff';
   }
+  var ICON = {
+    on: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+    off: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
+    play: '<svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M7 4v16l13-8z"/></svg>'
+  };
   function track(type) {
     try {
       var body = JSON.stringify({ key: key, type: type, url: location.href });
@@ -76,6 +82,7 @@
       '.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3)}.btn:active,.round:active{transform:scale(.96);box-shadow:none;transition-duration:.08s}' +
       '.btn i{transition:transform .22s cubic-bezier(.2,.8,.2,1)}.btn:hover i{transform:translateX(3px)}' +
       '.btn:focus-visible,.round:focus-visible,.bubble:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
+      '.pop{animation:pop .3s cubic-bezier(.2,.8,.2,1)}@keyframes pop{50%{transform:scale(1.18)}}' +
       '@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}' +
       '.full .btns>*,.full .rev>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}.full .btns>:nth-child(2),.full .rev>:nth-child(2){animation-delay:.06s}.full .btns>:nth-child(3),.full .rev>:nth-child(3){animation-delay:.12s}.full .rev>:nth-child(4){animation-delay:.18s}' +
       '.btn.main{background:' + accent + ';color:' + accentInk + '}' +
@@ -83,6 +90,7 @@
       '.ask{font-weight:500;font-size:15px}.step2 .h,.step2 .p,.step2 .btns{display:none}' +
       '.bar{position:absolute;z-index:3;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2)}.bar i{display:block;height:100%;width:0;background:' + accent + '}' +
       '.by{justify-self:center;font-size:11px;color:rgba(255,255,255,.6);display:none}.full .by{display:block}' +
+      '.panel video{transition:filter .35s}.panel.r2 video{filter:brightness(.45) blur(3px)}.panel.r2:after{height:100%;background:rgba(9,11,10,.78)}' +
       '.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s}.scrim.on{opacity:1;pointer-events:auto}' +
       '[hidden]{display:none!important}' +
       '@media (max-width:639px){.panel{--w:150px;--h:266px;' + side + ':12px;bottom:12px}.bubble{' + side + ':12px;bottom:12px}' +
@@ -96,8 +104,8 @@
       '<button class="round x" type="button" aria-label="Close the video">×</button>' +
       '<button class="round min" type="button" aria-label="Make the video small">−</button>' +
       '<button class="round back" type="button" aria-label="Back">←</button>' +
-      '<button class="round ctl snd" type="button" aria-label="Turn the sound off">♪</button>' +
-      '<button class="round ctl pz" type="button" aria-label="Pause the video">❚❚</button>' +
+      '<button class="round ctl snd" type="button" aria-label="Turn the sound off">' + ICON.on + '</button>' +
+      '<button class="round ctl pz" type="button" aria-label="Pause the video">' + ICON.pause + '</button>' +
       '<div class="foot"><p class="h"></p><p class="p"></p><div class="btns"></div><div class="rev"></div><span class="by">Powered by Stativa</span></div>' +
       '<span class="bar"><i></i></span></div>';
 
@@ -138,6 +146,7 @@
     function step(n) {
       var two = n === 2;
       $('.foot').classList.toggle('step2', two);
+      panel.classList.toggle('r2', two);
       rev.classList.toggle('on', two);
       $('.back').classList.toggle('on', two);
     }
@@ -151,6 +160,7 @@
       step(1);
       if (next === 'full') {
         muted = false; video.muted = false; video.loop = false;
+        $('.snd').innerHTML = ICON.on; $('.pz').innerHTML = ICON.pause;
         try { video.currentTime = 0; } catch (e) {}
         play(); track('play');
       } else if (prev === 'full') {
@@ -166,13 +176,16 @@
     bubble.addEventListener('click', function () { set('mini'); });
     $('.snd').addEventListener('click', function (e) {
       e.stopPropagation(); muted = !muted; video.muted = muted;
-      e.currentTarget.setAttribute('aria-label', muted ? 'Turn the sound on' : 'Turn the sound off');
-      e.currentTarget.style.opacity = muted ? '.6' : '1';
+      var b = e.currentTarget;
+      b.setAttribute('aria-label', muted ? 'Turn the sound on' : 'Turn the sound off');
+      b.innerHTML = muted ? ICON.off : ICON.on; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
     });
     $('.pz').addEventListener('click', function (e) {
       e.stopPropagation();
-      if (video.paused) { play(); e.currentTarget.setAttribute('aria-label', 'Pause the video'); }
-      else { video.pause(); e.currentTarget.setAttribute('aria-label', 'Play the video'); }
+      var b = e.currentTarget;
+      if (video.paused) { play(); b.setAttribute('aria-label', 'Pause the video'); b.innerHTML = ICON.pause; }
+      else { video.pause(); b.setAttribute('aria-label', 'Play the video'); b.innerHTML = ICON.play; }
+      b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
     });
     video.addEventListener('timeupdate', function () { if (video.duration) fill.style.width = (video.currentTime / video.duration * 100).toFixed(1) + '%'; });
     video.addEventListener('ended', function () { if (state === 'full') track('complete'); });

@@ -30,7 +30,14 @@ const TRADES = [
   ['Barbershops', 'M8.1 8.1 20 20M14.5 9.5 20 4M8.1 15.9 12 12', 'circles'],
   ['Retail Stores', 'M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0'],
   ['Restaurants', 'M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7'],
+  ['Electricians', 'M13 2 3 14h9l-1 8 10-12h-9z'],
+  ['Dentists', 'M12 5.5C10.5 4 7 3.5 5.5 6S5 12 7 14c1 1 1.5 3 1.5 5.5 0 1 1.5 1 2-.5.5-2 1-4 1.5-4s1 2 1.5 4c.5 1.5 2 1.5 2 .5 0-2.5.5-4.5 1.5-5.5 2-2 2.5-6 1-8.5S13.5 4 12 5.5z'],
+  ['Gyms', 'M6.5 6.5 17.5 17.5M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7'],
+  ['Cleaners', 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z'],
+  ['Landscapers', 'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10zM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'],
 ];
+
+const SIGNUP = 'https://app.stativa.website/signup';
 
 const bubble = document.getElementById('sv-open');
 if (bubble) boot();
@@ -86,13 +93,16 @@ function boot() {
     if (step !== 'start') panel.append(btn('sv-panel__back', 'Back', () => go('start'), '←'));
 
     const side = el('div', 'sv-panel__side');
+    const pop = (b) => { b.classList.remove('is-pop'); void b.offsetWidth; b.classList.add('is-pop'); };
     const sound = btn('sv-panel__ctl', muted ? 'Turn the sound on' : 'Turn the sound off', () => {
       muted = !muted; video.muted = muted;
-      sound.setAttribute('aria-label', muted ? 'Turn the sound on' : 'Turn the sound off'); sound.style.opacity = muted ? '' : '1';
-    }); sound.dataset.g = 'sound';
+      sound.dataset.g = muted ? 'muted' : 'sound'; pop(sound);
+      sound.setAttribute('aria-label', muted ? 'Turn the sound on' : 'Turn the sound off');
+    }); sound.dataset.g = muted ? 'muted' : 'sound';
     const play = btn('sv-panel__ctl', 'Pause the video', () => {
       if (video.paused) { video.play(); play.dataset.g = 'pause'; play.setAttribute('aria-label', 'Pause the video'); }
       else { video.pause(); play.dataset.g = 'play'; play.setAttribute('aria-label', 'Play the video'); }
+      pop(play);
     }); play.dataset.g = 'pause';
     side.append(sound, play); panel.append(side);
 
@@ -109,13 +119,15 @@ function boot() {
       ask.append(el('span', '', 'It really helps others find us.'));
       foot.append(ask);
       for (const r of REVIEWS) {
-        const a = el('a', 'sv-rev'); a.href = '#how';
+        const a = el('a', 'sv-rev'); a.href = SIGNUP;
         const logo = el('span', 'sv-rev__logo'); const img = el('img'); img.src = r.icon; img.alt = ''; img.width = 18; img.height = 18; logo.append(img);
         a.append(logo, el('span', '', r.label), Object.assign(el('i'), { textContent: '→' }));
-        a.addEventListener('click', (e) => { e.stopPropagation(); setState('mini'); });
+        a.addEventListener('click', (e) => e.stopPropagation());
         foot.append(a);
       }
-      foot.append(trades());
+      const demo = el('a', 'sv-panel__cta sv-panel__cta--go', 'Try a Free Demo'); demo.href = SIGNUP;
+      demo.append(Object.assign(el('i'), { textContent: '→' })); demo.addEventListener('click', (e) => e.stopPropagation());
+      foot.append(demo, trades());
     }
     const by = el('span', 'sv-panel__by'); by.innerHTML = 'stat<span class="sv-logo__i">ı<i></i></span>va';
     foot.append(by);
@@ -139,6 +151,7 @@ function boot() {
     const full = state === 'full', closed = state === 'closed';
     panel.hidden = closed; bubble.hidden = !closed;
     panel.classList.toggle('is-full', full);
+    panel.classList.toggle('is-reviews', step !== 'start');
     scrim.classList.toggle('is-on', full && innerWidth >= 640);
     panel.setAttribute('aria-modal', full ? 'true' : 'false');
     panel.style.cursor = full ? 'default' : 'pointer';

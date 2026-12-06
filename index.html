@@ -56,26 +56,9 @@
 .sv-logo__i > i { position: absolute; left: 50%; top: -.17em; width: .21em; height: .21em;
   margin-left: -.105em; border-radius: 50%; background: #15803d; }
 
-/* 1a. the hero: the phone in front, the same site on a laptop behind it */
-.sv-browser { background: #ffffff; border: 1px solid rgb(11 13 12 / .10); border-radius: 14px;
-  box-shadow: 0 18px 40px rgb(11 13 12 / .16); overflow: hidden; }
-.sv-browser__bar { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 14px;
-  border-bottom: 1px solid rgb(11 13 12 / .08); background: #f4f5f5; }
-.sv-dots { display: inline-flex; gap: 6px; }
-.sv-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgb(11 13 12 / .14); }
-.sv-url { flex: 1; height: 22px; border-radius: 99px; background: rgb(11 13 12 / .05); display: flex; align-items: center;
-  padding: 0 10px; font: 500 12px/1 var(--font-text); color: #4d4f4e; letter-spacing: 0; }
-.sv-page { position: relative; height: 282px; padding: 18px 20px 18px 150px; background: #fbfbfa; }
-.sv-page__nav { display: flex; align-items: center; gap: 18px; font: 500 12px/1 var(--font-text); color: #4d4f4e; }
-.sv-page__nav b { font: var(--display-weight) 15px/1 var(--font-display); color: #0b0d0c; letter-spacing: -.02em; margin-right: auto; }
-.sv-page__h { margin: 30px 0 0; font: var(--display-weight) 32px/1.08 var(--font-display); letter-spacing: -.03em; color: #0b0d0c; max-width: 320px; }
-.sv-page__p { margin: 10px 0 0; font: 400 13px/1.5 var(--font-text); color: #4d4f4e; }
-
-.hero__window { --sv-bw: min(720px, calc(100% - 300px)); --sv-pw: 244px; --sv-ph: 374px; --sv-gap: 118px; }
-.hero--centred .hero__window > .ly-piece.sv-browser {
-  left: calc(50% - var(--sv-bw) / 2 + var(--sv-gap)); top: 44px; width: var(--sv-bw); transform: none; }
-.hero__window > .sv-phone, .hero__window > .sv-panel--hero { position: absolute; z-index: 3;
-  left: calc(50% - var(--sv-bw) / 2 + var(--sv-gap) - var(--sv-pw) + 64px); }
+/* 1a. the hero: the phone, with the live panel's picture on it */
+.hero__window { --sv-pw: 244px; --sv-ph: 374px; }
+.hero__window > .sv-phone, .hero__window > .sv-panel--hero { position: absolute; z-index: 3; left: calc(50% - var(--sv-pw) / 2); }
 .sv-phone { width: var(--sv-pw); height: var(--sv-ph); top: 10px; border-radius: 34px; background: #0b0d0c;
   box-shadow: 0 24px 50px rgb(11 13 12 / .30), inset 0 0 0 1px rgb(255 255 255 / .14); }
 .sv-phone__bar { position: absolute; left: 0; right: 0; top: 10px; height: 20px; display: flex; align-items: center;
@@ -122,19 +105,12 @@
 .sv-panel__bar > i { display: block; width: 34%; height: 100%; background: var(--p-accent); }
 
 @media (max-width: 1023px) {
-  .hero__window { --sv-bw: min(560px, calc(100% - 230px)); --sv-pw: 206px; --sv-ph: 330px; --sv-gap: 92px; }
-  .sv-page { height: 240px; padding-left: 120px; }
-  .sv-page__h { font-size: 26px; margin-top: 22px; }
+  .hero__window { --sv-pw: 206px; --sv-ph: 330px; }
   .sv-panel__h { font-size: 13px; } .sv-panel__p { font-size: 11px; }
   .sv-panel__cta { height: 33px; font-size: 12px; }
 }
 @media (max-width: 639px) {
-  /* the live widget sits over the site on a phone, so the hero's own phone is left out */
-  .hero__window > .sv-phone, .hero__window > .sv-panel--hero { display: none; }
-  .hero--centred .hero__window > .ly-piece.sv-browser { left: 16px; right: 16px; top: 24px; width: auto; }
-  .sv-browser__bar { height: 30px; padding: 0 10px; } .sv-url { font-size: 10px; height: 18px; }
-  .sv-page { height: 300px; padding: 14px; } .sv-page__nav span { display: none; } .sv-page__nav b { font-size: 14px; }
-  .sv-page__h { margin-top: 22px; font-size: 26px; max-width: 220px; } .sv-page__p { font-size: 12px; max-width: 220px; }
+  .hero__window { --sv-pw: 216px; --sv-ph: 346px; height: 440px !important; min-height: 440px !important; aspect-ratio: auto !important; }
 }
 
 /* 1b. the live panel: Stativa's own widget running on its own page.
@@ -251,6 +227,35 @@
 /* 2. the trust statement's own size: its sentence is long, so the type is set for it per breakpoint */
 #trust .mo-la__type { font-size: clamp(40px, 5.6vw, 84px); line-height: 1.02; max-width: 16ch; }
 #trust .mo-la__sub { max-width: 40ch; }
+/* the line under the hero text: real videos, no AI slop */
+.hero__real { margin: 14px 0 0; font: 700 clamp(22px, 2.8vw, 30px)/1.15 var(--font-display); letter-spacing: -.02em; color: #0b0d0c; }
+.hero__real { display: inline; background: linear-gradient(transparent 56%, #bbf7d0 56%); padding: 0 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hero__c .hero__real { display: block; width: fit-content; margin-inline: auto; background: linear-gradient(transparent 56%, #bbf7d0 56%) no-repeat 0 0 / 100% 100%; }
+
+/* sound and pause buttons show the state they will switch to */
+.sv-panel__ctl::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 2px; margin: -1px 0 0 -10px; background: #ffffff;
+  border-radius: 2px; box-shadow: 0 0 0 1.5px rgb(9 11 10 / .6); transform: rotate(-45deg) scaleX(0); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.sv-panel__ctl[data-g="muted"]::after { transform: rotate(-45deg) scaleX(1); }
+.sv-panel__ctl[data-g="muted"]::before { opacity: .7; }
+.sv-panel__ctl[data-g="pause"]::after, .sv-panel__ctl[data-g="play"]::after { content: none; }
+.sv-panel--live .sv-panel__ctl { transition: background-color .2s, transform .15s; }
+.sv-panel--live .sv-panel__ctl:hover { background: rgb(9 11 10 / .72); }
+.sv-panel--live .sv-panel__ctl:active { transform: scale(.9); }
+.sv-panel--live .sv-panel__ctl.is-pop { animation: sv-pop .3s cubic-bezier(.2,.8,.2,1); }
+@keyframes sv-pop { 50% { transform: scale(1.18); } }
+
+/* the review step: the video steps back so the words in front can be read */
+.sv-panel--live .sv-panel__vid { transition: filter .35s var(--ease); }
+.sv-panel--live.is-reviews .sv-panel__vid { filter: brightness(.45) blur(3px); }
+.sv-panel--live.is-reviews::after { height: 100%; background: rgb(9 11 10 / .78); }
+.sv-panel--live.is-reviews .sv-ask { font-size: 16px; text-shadow: none; }
+.sv-panel--live.is-reviews .sv-ask > span { color: rgb(255 255 255 / .85); }
+.sv-panel--live .sv-trade--panel > p { color: rgb(255 255 255 / .9); font-size: 12px; }
+.sv-panel--live .sv-trade--panel ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 4px; }
+.sv-panel--live .sv-trade--panel li { font-size: 11px; color: #ffffff; white-space: normal; }
+.sv-panel--live .sv-trade--panel li { display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; font-weight: 500; }
+.sv-panel--live .sv-trade--panel svg { width: 24px; height: 24px; stroke: #ffffff; flex: none; }
+
 .sv-trade { margin-top: var(--s-7); display: grid; gap: var(--s-4); }
 .sv-trade > p { margin: 0; color: var(--muted); }
 .sv-trade ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-5) var(--s-7); }
@@ -324,23 +329,11 @@
       <div class="hero__c">
         <h1 id="hero-h">Video widget for local businesses</h1>
         <p class="hero__lead">Most of your visitors are on a phone. Give them your face, your voice and a button that books the job. $17 a month.</p>
+        <p class="hero__real">Real videos only. No AI slop.</p>
         <div class="btn-row"><a class="btn btn--primary" href="https://app.stativa.website/signup">Start your free trial</a><a class="btn btn--secondary" href="#how">See how it works</a></div>
       </div>
-      <div class="hero__window" data-fx="silk-folds" data-fx-seed="5" role="img" aria-label="A phone with the Stativa panel open over a barber shop's site: the owner's video, a line about him and two buttons, Get in touch and Why come to us">
-        <!-- CLIENT FILE the owner's video: assets/client/ugc.mp4 and demo-2.mp4 (540x960, H.264,
-             the 20 to 60 s clips the panel plays) with demo-1.jpg / demo-2.jpg as their first frames.
-             Both are stand-ins made from the licensed photograph photo-f116285951 until the client films. -->
-        <div class="ly-piece sv-browser" aria-hidden="true">
-          <div class="sv-browser__bar">
-            <span class="sv-dots"><i></i><i></i><i></i></span>
-            <span class="sv-url">northgatebarbers.co.uk</span>
-          </div>
-          <div class="sv-page">
-            <div class="sv-page__nav"><b>Northgate Barbers</b><span>Cuts</span><span>Shaves</span><span>Book a chair</span></div>
-            <p class="sv-page__h">Cuts and shaves on Northgate</p>
-            <p class="sv-page__p">Walk in before 10, or book a chair for the evening.</p>
-          </div>
-        </div>
+      <div class="hero__window" data-fx="silk-folds" data-fx-seed="5" role="img" aria-label="A phone showing the Stativa panel: the owner's own video, a line about them and two buttons">
+        <!-- the video: assets/client/ugc.mp4 with ugc.jpg as its first frame -->
         <div class="sv-phone" aria-hidden="true">
           <span class="sv-phone__bar"><b>9:41</b><i></i><i></i></span>
         </div>
@@ -373,6 +366,11 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M14.5 9.5 20 4M8.1 15.9 12 12"/></svg>Barbershops</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Retail stores</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Restaurants</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Electricians</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5C10.5 4 7 3.5 5.5 6S5 12 7 14c1 1 1.5 3 1.5 5.5 0 1 1.5 1 2-.5.5-2 1-4 1.5-4s1 2 1.5 4c.5 1.5 2 1.5 2 .5 0-2.5.5-4.5 1.5-5.5 2-2 2.5-6 1-8.5S13.5 4 12 5.5z"/></svg>Dentists</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 17.5 17.5M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/></svg>Gyms</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Cleaners</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10zM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Landscapers</li>
         </ul>
       </div>
     </div>
